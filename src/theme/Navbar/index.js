@@ -13,6 +13,7 @@ const navigation = [
   {label: 'Engineering Guide', to: '/engineering'},
   {label: 'Decision Paths', to: '/decision-paths'},
   {label: 'Tools', to: '/tools'},
+  {label: 'Search', to: '/search'},
 ];
 
 const ECOSYSTEM_ID = 'cfg-ecosystem-disclosure';

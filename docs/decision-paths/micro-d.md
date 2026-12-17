@@ -28,7 +28,7 @@ Use this path when you need a lot of reliable contacts in very little space and 
 
 ## Families to start with
 
-- **Micro-D (MIL-DTL-83513)** — fine pitch (contacts on .050 in / 1.27 mm centers), lightweight, rugged, high-density; the family-level figures (≈3 A-class per contact, sea-level voltage rating) and their source live in [§3 Standards and Families](../engineering/guide/03-connector-standards-and-families.md).[^microd]
+- **Micro-D (MIL-DTL-83513)** — fine pitch (contacts on .050 in / 1.27 mm centers), lightweight, rugged, high-density; a ≈3 A-class contact system. See [§3 Standards and Families](../engineering/guide/03-connector-standards-and-families.md) for the selection context.[^microd]
 - **Nano-D (MIL-DTL-32139)** — Micro-D's even-finer-pitch sibling for extreme miniaturization: the same handling and assembly discipline, more so. This guide quotes no figures for it — size strictly against the exact spec and part datasheet.
 - **MIL-grade D-sub (MIL-DTL-24308)** where you have the panel space and want cheaper, more forgiving hardware — see the comparison in [§3](../engineering/guide/03-connector-standards-and-families.md).
 - For an occasional-access programming/service flavor of this problem, see the [debug / service port path](debug-service-port.md) — Micro-D appears there too.
@@ -44,7 +44,7 @@ See [Decision Examples](../engineering/guide/09-decision-examples.md).
 ## Specs to check
 
 - **Current per contact vs. your actual loads** — this is a signal-class family; check every loaded contact against the exact part's datasheet, not the family figure.
-- **Voltage rating at your altitude** — the family figure cited in §3 is a sea-level rating; verify the exact part and condition.
+- **Working voltage at your altitude** — establish the allowable operating voltage from the exact part and application requirements. Record dielectric withstand test levels separately.[^microd]
 - **Temperature range** for the exact part and termination style.
 - **Contact arrangement** — exact arrangements vary by product; pull the manufacturer's drawing ([§3](../engineering/guide/03-connector-standards-and-families.md)).
 - **Termination and tooling** — what the assembly process requires, who performs it, and to which workmanship spec.
@@ -84,4 +84,4 @@ Related: [§3 Standards and Families](../engineering/guide/03-connector-standard
 
 ## Sources
 
-[^microd]: Glenair, *Micro-D Performance Specifications* (MIL-DTL-83513) — contacts on .050 in (1.27 mm) centers, 3.0 A continuous per contact (−55 to +150 °C), 600 V rms at sea level. <https://www.glenair.com/micro-d/pdf/micro-d-specifications.pdf>
+[^microd]: Glenair, *Micro-D Performance Specifications*, §§3.1.2, 3.1.5 and 3.2.8 — 3.0 A continuous per contact from −55 to +150 °C and 500 mating cycles under the stated test conditions. The 600 V AC rms (sea level) and 150 V AC rms (70,000 ft) figures are dielectric withstand test levels at 60 Hz under EIA-364-20. Verify working voltage for the exact part and application. <https://www.glenair.com/micro-d/pdf/micro-d-specifications.pdf#page=2>

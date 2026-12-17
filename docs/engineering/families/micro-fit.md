@@ -1,7 +1,7 @@
 ---
 id: micro-fit
 title: "Molex Micro-Fit 3.0: The Internal-Power Workhorse"
-description: "The Micro-Fit 3.0 deep dive — one contact system across wire-to-board, wire-to-wire, and panel-mount; the Fit ladder (Nano / Micro / Mini-Fit Jr. / Mega); terminal-set current; the 30-cycle surprise; TPA and keying discipline."
+description: "The Micro-Fit 3.0 deep dive — mating-half selection for wire-to-board, wire-to-wire, and panel-mount; the Fit ladder (Nano / Micro / Mini-Fit Jr. / Mega); terminal-set current; the 30-cycle surprise; TPA and keying discipline."
 slug: /micro-fit
 sidebar_label: Micro-Fit 3.0 Deep Dive
 ---
@@ -16,11 +16,11 @@ Like the [MIL-DTL-26482](mil-dtl-26482.md) and [DEUTSCH](deutsch.md) pages, this
 
 The genuine Molex **Micro-Fit 3.0** system has **3.00 mm pitch**, crimp wire terminations, **2–24 circuits in single and dual rows**, polarized housings with a **positive latch**, optional **TPA** (terminal position assurance), a 600 V class, −40 to +105 °C, and **no environmental sealing**.[^microfit] Here are the ordering pieces people miss:
 
-- **Receptacle housings** (the 43025 class) carry female crimp terminals (the 43030 class); **headers and plug housings** (43045 and kin) complete the pair. Housing, terminal, and header are always separate line items — the same [housing-and-contact discipline](../../hobby/buying-mating-parts.md) as every crimp family.
+- **Receptacle housings** such as 43025 use **43030 female crimp terminals**. For the mating half, select a **43045 PCB header** or a **43020 plug housing with 43031 male crimp terminals**. The wire-to-board and wire-to-wire BOMs have different parts on that side.[^microfitindex]
 - A full **product specification** governs the system — mating forces, current/temperature behavior, crimp requirements — and it, not the family name, is the release authority for a design.[^microfitps]
 - The family has grown extensions: blind-mate versions with press-fit tails (BMI) for rack-in modules,[^microfit] and Molex also markets a newer **Micro-Fit+** line — a separate series this page deliberately doesn't characterize; its own documents govern it.
 
-## 2. One contact system, three jobs
+## 2. Mating halves by configuration {#2-one-contact-system-three-jobs}
 
 The versatility is the design brief, and it's worth spelling out because it changes harness architecture:[^microfit]
 
@@ -30,7 +30,12 @@ The versatility is the design brief, and it's worth spelling out because it chan
 | **Wire-to-wire** | Receptacle housing mated to a free-hanging plug housing | Inline disconnects mid-harness — a service split without touching a board |
 | **Panel-mount** | Housings with panel-retention features through an internal bulkhead | Sub-enclosure boundaries *inside* a protected box |
 
-Same terminals, same crimp tooling, same latch behavior across all three. A machine's whole internal DC distribution can live in one family — one crimp setup, one spares bin, one inspection standard — which is exactly the property that makes [documentation](../guide/10-selection-checklist.md) and service sane.
+| BOM side | Wire-to-board example | Wire-to-wire example |
+|---|---|---|
+| Harness receptacle | 43025 housing and 43030 female terminals | 43025 housing and 43030 female terminals |
+| Mating half | 43045 board header with integral pins | 43020 plug housing and 43031 male terminals |
+
+These are series examples from the family drawing.[^microfitindex] Select exact part numbers that match the circuit count, rows, keying and retention. For panel mounting, verify the exact housing, cutout and retention features before selecting terminals. A hand tool can cover both sexes where Molex lists both terminal part numbers. Check the wire range, insulation diameter, tool cavity and crimp specifications for each terminal before using a common setup.[^microfittool]
 
 ## 3. The Fit ladder — which Fit am I holding?
 
@@ -45,9 +50,9 @@ Micro-Fit sits in the middle of a family ladder, the ladder's members look alike
 
 Two practical consequences. First, the marketplace sells "Molex connector" the way it sells "JST connector" — as a vibe, not a series — so an eyeballed 4.2 mm housing bought for a 3.0 mm header is a routine failure ([the kit decoder](../../hobby/connector-kits.md) applies in full). Second, the ATX row cuts the other way: if you've ever de-pinned a PC power supply, you already own the skills — same latch logic, same crimp anatomy, one size down.
 
-![Line diagram of the Molex Fit ladder at relative pitch scale — Nano-Fit 2.5, Micro-Fit 3.0, Mini-Fit Jr. 4.2, Mega-Fit 5.7 — beside the one-system-three-jobs panel showing wire-to-board, wire-to-wire, and panel-mount arrangements](/img/diagrams/micro-fit-ladder.svg)
+![Line diagram of the Molex Fit ladder at relative pitch scale — Nano-Fit 2.5, Micro-Fit 3.0, Mini-Fit Jr. 4.2, Mega-Fit 5.7 — with separate wire-to-board and wire-to-wire mating-half examples](/img/diagrams/micro-fit-ladder.svg)
 
-*The ladder at relative scale — the families look alike and do not intermate — and the property that earns Micro-Fit its keep: one contact system, three jobs.*
+*The ladder at relative scale — the families look alike and do not intermate — and the property that earns Micro-Fit its keep: a common harness receptacle can mate to either a PCB header or a wired plug with male crimps.*
 
 ## 4. Current is a terminal part number, not a family name
 
@@ -109,3 +114,7 @@ Family figures — pitch, circuit span, configurations (wire-to-board / wire-to-
 [^fitladder]: The Molex "Fit" ladder — Molex, *Fit Family Connectors* overview <https://www.molex.com/en-us/products/connectors/fit-family-connectors>; Nano-Fit family page — 2.5 mm pitch, up to 8.0 A class <https://www.molex.com/en-us/products/connectors/wire-to-board-connectors/nano-fit-connectors>; Mega-Fit family page — 5.7 mm pitch, up to 23.0 A per circuit <https://www.molex.com/en-us/products/connectors/wire-to-board-connectors/mega-fit-connectors>; Mini-Fit family — up to 13 A in 2–24 circuits, terminal-dependent, per DigiKey's Molex family product highlight (distributor-hosted family literature, labeled as such) <https://www.digikey.com/en/product-highlight/m/molex/mini-fit-family>. Family-level orientation; each family's own datasheets govern.
 
 [^atx]: ATX identification — the desktop PC power supply's 24-pin (and CPU/PCIe power) connectors are Mini-Fit Jr. series parts; DigiKey technical reference, *Common Computer Power Supply Connectors* (distributor technical reference — identification only, no ratings drawn). <https://forum.digikey.com/t/common-computer-power-supply-connectors/328>
+
+[^microfitindex]: Molex, *Micro-Fit 3.0 Connector Family Index Drawing*, sheet 3 of 3 — 43025/43030 receptacle side, 43020/43031 wire plug side and 43045 header examples. <https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450201_sd.pdf#page=3>
+
+[^microfittool]: Molex, *Hand Crimp Tool for Micro-Fit 3.0 Male and Female Crimp Terminal*, ATS-638112800-001. Use the listed terminal, conductor and insulation range with the specified tool cavity and crimp dimensions. <https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationtoolingspecificationpdf/638/63811/ATS-638112800-001.pdf>

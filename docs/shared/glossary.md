@@ -82,7 +82,7 @@ Here are the connector terms both the [Hobby](../hobby/index.md) and [Profession
 
 **Insulation resistance** — leakage resistance through the insulator (MΩ/GΩ); the first parameter to drop after moisture ingress. See [Reading Datasheets](../engineering/guide/06-reading-datasheets.md).
 
-**IO-Link** — a point-to-point digital sensor/actuator protocol carried over standard unshielded 3–4-wire sensor cabling. See [M12 coding table](../engineering/families/08-m12.md).
+**IO-Link** — a point-to-point digital sensor/actuator protocol. Class A uses three conductors with an optional fourth. Class B uses five conductors for a separate auxiliary supply. See [IO-Link port classes](../engineering/families/08-m12.md#io-link-port-classes).
 
 **IP rating** — ingress-protection code (IEC 60529); applies to the tested, correctly-mated assembly, not automatically the system. See [Quick-Reference A1](../appendix/quick-reference-tables.md).
 

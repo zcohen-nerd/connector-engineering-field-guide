@@ -14,19 +14,19 @@ The Powerpole is what a power connector looks like when it's designed as a *syst
 
 *Housings, loose contacts, wire, and the crimper — the genderless quick-disconnect workflow in one frame. Photo: [4dtext](https://commons.wikimedia.org/wiki/File:Powerpole_stuff.jpg), CC BY-SA 3.0, via Wikimedia Commons.*
 
-## 1. The system: one housing, three contacts
+## 1. The system: housing and contact options {#1-the-system-one-housing-three-contacts}
 
-The famous PP15/45 family is a single housing family that accepts **15 A, 30 A, and 45 A contacts interchangeably** — the contact you pick is set by your wire gauge (#20 through #10 AWG), and every combination mates with every other. Anderson's product specifications rate the series up to **55 A per pole**, with wire and PCB contacts sharing the same housings.[^pp1545] The flat-wiping contacts are offered with **tin or silver plating**, and the finish changes the published mating-cycle class: tin is the lower-cost lane; silver is the high-cycle lane.[^ppcontacts]
+PP15/45 is a genderless, single-pole interface with multiple housing and contact options. The wire-contact lineup spans #20 through #10 AWG across different barrels. Anderson rates specific configurations up to **55 A per pole**. Select the exact contact, conductor and termination from the manufacturer’s tables. Tin and silver finishes have different published mating-cycle ratings.[^pp1545][^ppcontacts]
 
 Three system-level facts to internalize:
 
-- **Housing color is identification only.** Every color of same-size Powerpole mates with every other color. Red-to-black mates as happily as red-to-red — the colors are *your* convention, not a mechanical key.
+- **Housing geometry determines which halves mate.** Color identifies polarity or circuit function within a compatible standard-housing geometry. A standard red housing can mate with a standard black housing. PP15/45 finger-proof housings require matching finger-proof housings.[^pp1545] Verify exact housing and key before choosing a color convention.
 - **Housings dovetail.** Single poles slide together side-by-side and top-to-bottom into blocks; a **roll pin (or retention clip) through the dovetail** locks a pair into a permanent assembly. This is how "a Powerpole" becomes a 2-pole, 4-pole, or any-pole connector.
 - **Contacts are removable.** The detent-spring retention that clicks a contact home also lets you extract and re-terminate — Powerpole assemblies are serviceable, not disposable.
 
 ## 2. PP15/45 in detail — the numbers everyone using it should know
 
-The rest of the ladder is context; this is the connector on your bench. All figures come from Anderson's own PP15/45 product specifications:[^pp1545]
+The rest of the ladder is context; this is the connector on your bench. The figures and contact examples come from Anderson’s PP15/45 product and crimp specifications.[^pp1545][^ppcrimp]
 
 | Spec | Value | What it means in practice |
 |---|---|---|
@@ -34,12 +34,13 @@ The rest of the ladder is context; this is the connector on your bench. All figu
 | **Mating cycles, wire-to-wire, no load — silver contacts** | **10,000** | The high-cycle choice for daily connect/disconnect service; plating is part of the part-number decision |
 | **Voltage class** | 600 V (UL) | An insulation class, not an invitation — DC arcing behavior on disconnect is governed by the load, not the label |
 | **Current** | up to 55 A per pole | With the 45 A contact and matching wire, per the published conditions |
-| **15 A contact** | #20–#16 AWG barrel | The light-wire end of the system |
-| **30 A / 45 A contacts** | through #10 AWG | Pick from the published wire-gauge table |
+| **1332, closed barrel** | #20–#16 AWG | Verify the approved crimp setup for the conductor.[^ppcrimp] |
+| **1331, closed barrel** | #16–#12 AWG | The #10 AWG wire needs a different contact.[^ppcrimp] |
+| **261G3, open barrel** | #14–#10 AWG per Anderson’s class K note | At #10 AWG, verify stranding and fit. Anderson lists 200G3L for high-strand-count Super Flex wire.[^pp1545][^ppcrimp] |
 | **Low-detent contacts** | ~3 lbf mating force | A catalog variant most people don't know exists — for interfaces mated constantly, or by hands that can't fight the standard detent |
-| **Finger-proof housings** | touch-safe variant | For panels and anything a stray finger (or screwdriver) can reach |
+| **Finger-proof housings** | touch-safe variant | Verify the required touch protection and select the matching finger-proof half |
 
-The principles that organize the whole table: **the contact matches the wire, and the plating matches the duty.** You pick the contact whose barrel fits your wire gauge; the housing accepts any of the three; and the safe current follows the contact-plus-wire pair in the product specifications — a 45 A contact on #16 wire is not a 45 A circuit. Then choose tin or silver from the required cycle life and switching duty. Undersized wire in an oversized barrel is also a bad crimp waiting to happen, which is the same [crimp-integrity story](crimping.md) as everywhere else.
+The principles that organize the whole table: **the contact matches the wire, and the plating matches the duty.** Choose the barrel for the wire gauge and strand class, confirm the terminal fits the housing, and use the rating for that combination and its service conditions. Then choose tin or silver from the required cycle life and switching duty. Undersized wire in an oversized barrel is also a bad crimp waiting to happen, which is the same [crimp-integrity story](crimping.md) as everywhere else.
 
 The cycle figures above are the datasheet's **no-load wire-to-wire** values. The same document separately reports 5,000 cycles under IEC 60512 Test 9a for its stated PP45 configuration; do not combine a plating-table value, an IEC qualification result, and hot-plug capability into one universal family rating.[^ppcontacts]
 
@@ -52,9 +53,9 @@ Two variant notes worth knowing at order time: the **low-detent** contacts trade
 | **PP15/45** | #20–#10 AWG | 15/30/45 A contacts; up to 55 A per pole[^pp1545] | The standard: bench, ham, robotics |
 | **PP75** | #16–#6 AWG | up to ~120 A per pole class[^ppfam] | Same philosophy, bigger copper; dovetails with its own size only |
 | **PP120 / PP180** | up to 3/0 AWG (PP180) | hundreds of amps per pole; PP180 to a ~350 A / 600 V class per Anderson's product specifications[^ppfam] | The heavy end of the same genderless idea |
-| **Anderson SB family** | battery-class | per series | A *different* system: single-housing multi-pole connectors keyed by color — the forklift/battery world. See the [high-current DC path](../decision-paths/high-current-dc-power.md) |
+| **Anderson SB family** | battery-class | per series | Single-housing multipole battery connectors with mechanical keys. Verify the key for the exact series and housing part number.[^sb50] See the [high-current DC path](../decision-paths/high-current-dc-power.md) |
 
-Sizes do **not** intermate across the ladder — a PP45 and a PP75 are different connectors — and note the SB distinction: in the SB family, color *is* the key (different colors deliberately don't mate), the exact opposite of Powerpole color behavior. Know which system you're holding.
+PP15/45 and PP75 are separate mating sizes. Within the SB family, color often identifies the mechanical key, but some colors share a key. **Black and gray SB 50 housings intermate.** For example, SB 50 parts 992G2 and 992 can be connected to each other, so using one color for each voltage cannot prevent a wrong connection.[^sb50]
 
 ## 4. Genderless discipline: the orientation IS the polarity
 
@@ -101,7 +102,11 @@ PP15/45 housing, wire-range, current, voltage-class, plating, and configuration-
 
 ## Sources
 
-[^pp1545]: Anderson Power Products, *Powerpole® PP15/45 Series* product specification — the smallest Powerpole housings; 15 A / 30 A / 45 A wire and PCB contacts share the same housings; wire sizes #20 through #10 AWG, with the light-wire contact barrel serving #20–#16 AWG; rated up to 55 A per pole and 600 V (UL); low-detent contact variants (~3 lbf mating force) and finger-proof housing variants; genderless housings with dovetails for stacking multi-pole arrangements. <https://p1.aprimocdn.net/idealindustries/5d665ad6-38c3-4088-98b6-b3f0007370ef/ap-web_product-assets_default_data-sheets_DS-PP1545_Original%20file.pdf>
+[^pp1545]: Anderson Power Products, *PP15/45 Series Datasheet*, pp. 1–2 — standard and finger-proof housing compatibility, open- and closed-barrel contact part numbers and wire ranges, low-detent variants, and configuration-specific current ratings up to 55 A per pole. <https://www.andersonpower.com/content/dam/app/ecommerce/product-pdfs/PP-Pak/ds-pp1545.pdf>
+
+[^ppcrimp]: Anderson Power Products, *Crimp Specification for Powerpole 15–45 Series Contacts* — contact series, AWG, crimp dimensions and pull-force criteria. <https://www.andersonpower.com/content/dam/app/ecommerce/product-pdfs/PP15_45_crimp_specs.pdf>
+
+[^sb50]: Anderson Power Products, *SB 50 Connectors*, p. 1 — housing ordering table and note identifying identical keying on black and gray housings. <https://www.andersonpower.com/content/dam/ideal-anderson-power-dotcom/product-assets/default/data-sheets/ds-sb50.pdf>
 
 [^ppcontacts]: Anderson Power Products, *Powerpole® PP15/45 Series* product specification — contact base material is copper alloy with tin or silver plating; no-load wire-to-wire durability is 1,500 cycles for tin and 10,000 for silver. The datasheet separately reports a 5,000-cycle IEC 60512 Test 9a result for the stated PP45 configuration and lists the switching/breaking-capacity test independently. These are configuration- and test-regime-specific figures, not a universal housing rating. <https://p1.aprimocdn.net/idealindustries/5d665ad6-38c3-4088-98b6-b3f0007370ef/ap-web_product-assets_default_data-sheets_DS-PP1545_Original%20file.pdf>
 

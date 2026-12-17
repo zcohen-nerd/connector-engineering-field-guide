@@ -48,5 +48,5 @@
 
   <text x="380" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#102040">four ways to assemble a red/black pair: two won't mate with the standard — and one mates perfectly, reversed</text>
   <text x="380" y="294" text-anchor="middle" font-size="13" font-weight="bold" fill="#b3402f">the wrong arrangement doesn't refuse to connect. it connects backwards.</text>
-  <text x="380" y="322" text-anchor="middle" font-size="12" font-style="italic" fill="#6f8bb4">Schematic — housing colors are identification only and every color mates every color; the convention is the polarity protection.</text>
+  <text x="380" y="322" text-anchor="middle" font-size="12" font-style="italic" fill="#6f8bb4">Standard PP15/45 shown. Standard and finger-proof housings cannot mate. Verify the mating geometry.</text>
 </svg>

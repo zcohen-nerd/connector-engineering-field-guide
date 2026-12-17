@@ -18,7 +18,10 @@ This is a field orientation, not the document you release against. It reuses the
 
 ## 1. What it is
 
-A **bayonet-coupling rugged circular** connector family. The coupling is a fast **3-point bayonet** — a short ~third-turn twist rather than a threaded coupling — which is quick and convenient in the field.[^m26482] It comes in a range of shell sizes and insert arrangements with crimp contacts commonly in **sizes 20, 16, and 12**, and is rated (depending on service class) to roughly **600 V (Class I) or 1000 V (Class II)**.[^m26482] Durability is commonly evaluated at **≥ 500 mating cycles**.[^m26482]
+A **bayonet-coupling rugged circular** connector family. The coupling is a fast **3-point bayonet** — a short ~third-turn twist rather than a threaded coupling — which is quick and convenient in the field.[^m26482] It comes in a range of shell sizes and insert arrangements with crimp contacts commonly in **sizes 20, 16, and 12**.[^m26482]
+
+- **Durability depends on the plug.** Aero-Electric lists a minimum of **250 mating cycles for the MS3475 RFI plug** and **500 for the MS3476 standard plug**. A 400-cycle requirement is within the latter minimum under the catalog test conditions. The RFI plug needs separate evidence for that duty.[^m26482]
+- **Check voltage by service rating and condition.** The catalog suggests **600 V AC rms for service rating I** and **1,000 V AC rms for service rating II** at sea level. It lists DC operating guidance and dielectric test voltages separately. Verify working voltage for the exact assembly and altitude.[^m26482]
 
 ![Line diagram of the 26482 mating face with three bayonet studs and the coupling-ring ramp](/img/diagrams/mil26482-bayonet.svg)
 
@@ -89,6 +92,6 @@ The values here are **family-level orientation**, not ratings for any exact part
 
 ## Sources
 
-[^m26482]: *MIL-DTL-26482 Series 2* catalog (Aero-Electric / Amphenol) — quick-disconnect 3-point bayonet coupling, ≥ 500 mating cycles, 600 V (Service Class I) / 1000 V (Service Class II), crimp contacts in sizes 20/16/12. <https://www.aero-electric.com/PDF/MIL-DTL-26482%20Series%202.pdf>
+[^m26482]: Aero-Electric, *MIL-DTL-26482 Series 2* catalog, printed p. 127 — 250 mating cycles minimum for MS3475 RFI plugs and 500 minimum for MS3476 standard plugs. Suggested sea-level AC rms operating voltage is 600 V (service rating I) or 1,000 V (service rating II). DC guidance and dielectric test voltages have separate columns. <https://www.aero-electric.com/PDF/MIL-DTL-26482%20Series%202.pdf#page=2>
 
 [^m26482series]: Amphenol Aerospace, *Connector Reference Guide, Volume 1*, describes Series 2 mating compatibility with PT/Series 1 interfaces while distinguishing construction. This does not authorize arbitrary contact, accessory, or tooling substitution; exact product drawings and application specifications govern. <https://www.amphenol-aerospace.com/blog/amphenol-connector-reference-guide-volume-1>

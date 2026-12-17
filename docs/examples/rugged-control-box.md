@@ -82,7 +82,7 @@ Assignments below are **illustrative structure only** — every pin function, an
 
 ### Power pinout release gate
 
-The table above allocates functions; it is **not a numbered wiring instruction**. Coding is not permission to parallel contacts. For J1, select the exact L-coded device and cordset, then preserve its distinct supply/return and FE assignments. For example, Schmalz's L-coded device documentation distinguishes sensor and actuator supplies and their returns; it does not describe two interchangeable positive and two interchangeable return contacts.[^lcodedexample] For J8, select a T-coded assembly whose individual current paths support the motor's load, stall, and protection-clearing conditions.
+The table above allocates functions; it is **not a numbered wiring instruction**. Coding is not permission to parallel contacts. For J1, select the exact L-coded device and cordset, then preserve its distinct supply/return and FE assignments. This candidate includes FE. Screen out four-position L-coded variants without FE for J1. For example, Schmalz's L-coded device documentation distinguishes sensor and actuator supplies and their returns; it does not describe two interchangeable positive and two interchangeable return contacts.[^lcodedexample] For J8, select a T-coded assembly whose individual current paths support the motor's load, stall, and protection-clearing conditions.
 
 Before a cable can be built, attach mating-face drawings showing pin numbers, pin 1, key orientation, contact gender, and the two ends' wire mapping. Record current and fault duty **per contact**. Neither connector is released while these fields remain TBD.
 
@@ -175,6 +175,16 @@ One worked entry (J2) in the [ICD template's](../tools/connector-icd-template.md
 | Motor stall current outgrows the selected power coding | Stall check is a release gate (requirements table); escalation path pre-named (M23-class — see below) |
 | Ethernet rate requirement changes after release | The D-vs-X decision and its trigger are recorded ([§8.1](../engineering/families/08-m12.md)) — a rate change reopens J2, not a debate |
 | Cordset vendor change alters pinout/wire colors | Colors are example-only by rule; the ICD pins functions to *pin numbers* with datasheet revisions ([Source Notes](../appendix/source-notes.md)) |
+
+## Requirements and evidence at review
+
+| Requirement | Evidence in this example | Result | Remaining evidence |
+| --- | --- | --- | --- |
+| 24 VDC input and motor output | Separate L- and T-coded candidates and power pinout release gate | Allocated | Load, stall and fault budgets, protection and exact cordset ratings |
+| Ethernet and CAN | Separate port assignments and pinout | Allocated | Endpoint rates, CAN termination/power and channel verification |
+| Four serviceable sensor circuits | Sensor port group and wrong-port review | Open | Exact pair selections, swap consequences and physical or functional verification |
+| Debug access without opening the box | Dedicated capped service port in selection and pinout | Allocated | Cap/access check and approved service wiring |
+| Mated and unmated environment | Capped-state and backshell notes | Open | Plant requirements and evidence for mated, capped, rear-entry and panel seals |
 
 ## What would change if…
 

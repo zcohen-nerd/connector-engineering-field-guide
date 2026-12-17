@@ -138,6 +138,7 @@ const sidebars: SidebarsConfig = {
       link: {type: 'doc', id: 'examples/examples-index'},
       collapsed: false,
       items: [
+        'examples/jst-xh-bench-pigtail',
         'examples/rugged-control-box',
         'examples/connector-selection-packet',
         'examples/m12-sensor-interface',

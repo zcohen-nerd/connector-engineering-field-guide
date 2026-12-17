@@ -1,0 +1,115 @@
+{
+  "m12Codings": {
+    "checked": "2026-12-17",
+    "canonical": "docs/engineering/families/08-m12.md",
+    "copies": ["docs/tools/m12-coding-cheat-sheet.md"],
+    "dependentVisuals": ["static/img/diagrams/m12-coding-faces.svg"],
+    "quantity": "Position counts by coding, rated current and voltage for the cited power variants, and supported Ethernet channel classes",
+    "units": "contacts, A, V, Mbit/s, Gbit/s",
+    "conditions": "Selection examples. Verify exact contact layout, mating pair, wiring and assembly rating. FE and PE are separate contact functions.",
+    "sources": [
+      {
+        "document": "IEC 61076-2-101",
+        "location": "Public scope and coding coverage",
+        "url": "https://webstore.iec.ch/en/publication/77773"
+      },
+      {
+        "document": "IEC 61076-2-109",
+        "location": "Public scope for M12 high-speed data",
+        "url": "https://webstore.iec.ch/en/publication/4425"
+      },
+      {
+        "document": "IEC 61076-2-111:2025",
+        "location": "Public scope for M12 power codings",
+        "url": "https://webstore.iec.ch/en/publication/89862"
+      },
+      {
+        "document": "Binder M12 S, T, K and L and Phoenix Contact 1425640",
+        "location": "Manufacturer configurations and rating examples cited in the canonical table",
+        "url": "https://www.phoenixcontact.com/us/products/1425640"
+      }
+    ]
+  },
+  "microDWithstand": {
+    "checked": "2026-12-17",
+    "quantity": "Dielectric withstand test voltage, AC rms",
+    "part": "Glenair Micro-D (MIL-DTL-83513) configurations covered by its performance specification",
+    "values": [
+      {
+        "value": 600,
+        "unit": "V AC rms",
+        "condition": "sea level"
+      },
+      {
+        "value": 150,
+        "unit": "V AC rms",
+        "condition": "70,000 ft"
+      }
+    ],
+    "conditions": "60 Hz, EIA-364-20. Establish working voltage separately.",
+    "source": {
+      "document": "Glenair Micro-D Performance Specifications",
+      "location": "PDF p. 2, §3.1.2",
+      "url": "https://www.glenair.com/micro-d/pdf/micro-d-specifications.pdf#page=2"
+    },
+    "footnoteFiles": [
+      "docs/engineering/guide/03-connector-standards-and-families.md",
+      "docs/decision-paths/micro-d.md",
+      "docs/tools/connector-comparison-matrix.md"
+    ],
+    "summary": "docs/appendix/source-notes.md"
+  },
+  "mil26482Durability": {
+    "checked": "2026-12-17",
+    "quantity": "Minimum mating cycles",
+    "unit": "cycles",
+    "values": [
+      {
+        "part": "MS3475",
+        "configuration": "RFI plug",
+        "value": 250
+      },
+      {
+        "part": "MS3476",
+        "configuration": "standard plug",
+        "value": 500
+      }
+    ],
+    "conditions": "Aero-Electric MIL-DTL-26482 Series 2 mated connectors under the catalog durability conditions.",
+    "source": {
+      "document": "Aero-Electric MIL-DTL-26482 Series 2 catalog",
+      "location": "Printed p. 127, Durability",
+      "url": "https://www.aero-electric.com/PDF/MIL-DTL-26482%20Series%202.pdf#page=2"
+    },
+    "occurrences": [
+      {
+        "file": "docs/engineering/families/mil-dtl-26482.md",
+        "lineStartsWith": "- **Durability depends on the plug.**"
+      },
+      {
+        "file": "docs/tools/connector-comparison-matrix.md",
+        "lineStartsWith": "| **[MIL-DTL-26482"
+      },
+      {
+        "file": "docs/appendix/quick-reference-tables.md",
+        "lineStartsWith": "| [MIL-DTL-26482 Series 2]"
+      },
+      {
+        "file": "docs/appendix/source-notes.md",
+        "lineStartsWith": "| MIL-DTL-26482 Series 2 mating durability"
+      },
+      {
+        "file": "docs/engineering/families/mil-dtl-26482.md",
+        "lineStartsWith": "[^m26482]:"
+      },
+      {
+        "file": "docs/tools/connector-comparison-matrix.md",
+        "lineStartsWith": "[^m26482]:"
+      },
+      {
+        "file": "docs/appendix/quick-reference-tables.md",
+        "lineStartsWith": "[^m26482cyc]:"
+      }
+    ]
+  }
+}

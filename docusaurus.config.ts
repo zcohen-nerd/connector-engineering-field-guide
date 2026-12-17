@@ -1,3 +1,5 @@
+import fieldSearch from './scripts/field-search.mjs';
+import fieldReferenceMarkup from './scripts/field-reference-markup.mjs';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
@@ -104,6 +106,8 @@ const config: Config = {
     },
   },
 
+  plugins: [fieldSearch],
+
   presets: [
     [
       'classic',
@@ -111,10 +115,11 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
+          rehypePlugins: [fieldReferenceMarkup],
         },
         blog: false,
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/field-reference.css'],
         },
       } satisfies Preset.Options,
     ],

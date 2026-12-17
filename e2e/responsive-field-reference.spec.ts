@@ -23,15 +23,46 @@ for (const [query, result] of [
   });
 }
 
+test('search requests the index only for a query and can recover from a failed load', async ({
+  page,
+}) => {
+  const index = '**/assets/search/field-search-*.json';
+  let requests = 0;
+  await page.route(index, async (route) => {
+    requests += 1;
+    if (requests === 1) await route.fulfill({status: 503});
+    else await route.continue();
+  });
+  await page.goto('/connector-engineering-field-guide/search');
+  const input = page.getByRole('searchbox', {
+    name: 'Part number, family, or task',
+  });
+  await expect(input).toBeVisible();
+  expect(requests).toBe(0);
+  await input.fill('DT06');
+  await page.getByRole('button', {name: 'Search', exact: true}).click();
+  await expect(page.getByRole('status')).toHaveText(
+    'Search is temporarily unavailable.',
+  );
+  await page.getByRole('button', {name: 'Retry search'}).click();
+  await expect(page.getByRole('status')).toContainText('DT06');
+  expect(requests).toBe(2);
+});
+
 test('comparison retains family and labels on phone and paper', async ({
   page,
 }) => {
   await page.setViewportSize({width: 360, height: 850});
-  await page.goto('/tools/connector-comparison-matrix');
+  const response = await page.goto(
+    '/connector-engineering-field-guide/tools/connector-comparison-matrix',
+  );
+  expect(response?.ok()).toBe(true);
+  await expect(page.getByRole('heading', {level: 1})).toContainText(
+    'Connector Comparison Matrix',
+  );
   const table = page.getByRole('table', {name: 'Connector family comparison'});
-  const microD = table
-    .getByRole('row')
-    .filter({has: page.getByRole('rowheader', {name: /Micro-D/})});
+  await expect(table).toBeVisible();
+  const microD = table.locator('tbody tr').filter({hasText: 'Micro-D'});
   const note = microD.getByText('Working voltage', {exact: false});
   await expect(note).toBeVisible();
   await expect(microD.getByText('Notes', {exact: true})).toBeVisible();

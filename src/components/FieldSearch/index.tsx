@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -29,24 +29,51 @@ function rank(doc: Document, query: string, terms: string[]): number {
   );
 }
 
-export default function FieldSearch({searchIndex}: {searchIndex: Document[]}) {
+export default function FieldSearch({
+  searchConfig,
+}: {
+  searchConfig: {indexPath: string};
+}) {
+  const indexUrl = useBaseUrl(searchConfig.indexPath);
+  const [searchIndex, setSearchIndex] = useState<Document[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const searchUrl = useBaseUrl('/search');
   const {search} = useLocation();
   const isBrowser = useIsBrowser();
   const query = isBrowser
     ? (new URLSearchParams(search).get('q') ?? '').trim().slice(0, 120)
     : '';
+  const shouldLoad = Boolean(query) && searchIndex === null;
+  useEffect(() => {
+    if (!shouldLoad) return;
+    const controller = new AbortController();
+    fetch(indexUrl, {signal: controller.signal})
+      .then((response) => {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      })
+      .then((index: Document[]) => {
+        if (!controller.signal.aborted) setSearchIndex(index);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setLoadFailed(true);
+      });
+    return () => controller.abort();
+  }, [attempt, indexUrl, shouldLoad]);
   const normalized = query.toLowerCase().replace(/\s+/g, ' ');
   const terms =
     normalized.match(/[\p{L}\p{N}]+(?:[./-][\p{L}\p{N}]+)*/gu) ?? [];
-  const ranked = terms.length
-    ? searchIndex
-        .map((doc) => ({doc, score: rank(doc, normalized, terms)}))
-        .filter(({score}) => score > 0)
-        .sort(
-          (a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title),
-        )
-    : [];
+  const ranked =
+    searchIndex && terms.length
+      ? searchIndex
+          .map((doc) => ({doc, score: rank(doc, normalized, terms)}))
+          .filter(({score}) => score > 0)
+          .sort(
+            (a, b) =>
+              b.score - a.score || a.doc.title.localeCompare(b.doc.title),
+          )
+      : [];
 
   return (
     <Layout
@@ -75,10 +102,26 @@ export default function FieldSearch({searchIndex}: {searchIndex: Document[]}) {
         {query ? (
           <section aria-label="Search results">
             <p role="status">
-              {ranked.length === 0
-                ? 'No matches. Try a family name or fewer terms.'
-                : `${ranked.length} ${ranked.length === 1 ? 'result' : 'results'} for “${query}”${ranked.length > 20 ? ' (top 20 shown)' : ''}`}
+              {loadFailed && !searchIndex
+                ? 'Search is temporarily unavailable.'
+                : !searchIndex
+                  ? 'Loading search index…'
+                  : ranked.length === 0
+                    ? 'No matches. Try a family name or fewer terms.'
+                    : `${ranked.length} ${ranked.length === 1 ? 'result' : 'results'} for “${query}”${ranked.length > 20 ? ' (top 20 shown)' : ''}`}
             </p>
+            {loadFailed && !searchIndex && (
+              <button
+                type="button"
+                className="button button--secondary"
+                onClick={() => {
+                  setLoadFailed(false);
+                  setAttempt((previous) => previous + 1);
+                }}
+              >
+                Retry search
+              </button>
+            )}
             <ol>
               {ranked.slice(0, 20).map(({doc}) => (
                 <li key={doc.url}>

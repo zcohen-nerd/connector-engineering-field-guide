@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readdir, readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {DEFAULT_PARSE_FRONT_MATTER, parseMarkdownFile} from '@docusaurus/utils';
@@ -12,6 +13,7 @@ const aliases = {
 
 export default function fieldSearch({siteDir, siteConfig}) {
   const docsDir = join(siteDir, 'docs');
+  let asset;
   return {
     name: 'field-search',
     getPathsToWatch() {
@@ -55,16 +57,43 @@ export default function fieldSearch({siteDir, siteConfig}) {
       );
     },
     async contentLoaded({content, actions}) {
-      const searchIndex = await actions.createData(
-        'field-search-index.json',
-        JSON.stringify(content),
+      const index = JSON.stringify(content);
+      const key = createHash('sha256').update(index).digest('hex').slice(0, 16);
+      asset = {path: `assets/search/field-search-${key}.json`, index};
+      const searchConfig = await actions.createData(
+        'field-search-config.json',
+        JSON.stringify({indexPath: `/${asset.path}`}),
       );
       actions.addRoute({
         path: `${siteConfig.baseUrl}search`,
         component: '@site/src/components/FieldSearch/index.tsx',
         exact: true,
-        modules: {searchIndex},
+        modules: {searchConfig},
       });
+    },
+    configureWebpack(_, isServer) {
+      if (isServer) return {};
+      return {
+        plugins: [
+          {
+            apply(compiler) {
+              const name = 'FieldSearchIndex';
+              compiler.hooks.thisCompilation.tap(name, (compilation) => {
+                const {Compilation, sources} = compiler.webpack;
+                compilation.hooks.processAssets.tap(
+                  {name, stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL},
+                  () => {
+                    compilation.emitAsset(
+                      asset.path,
+                      new sources.RawSource(asset.index),
+                    );
+                  },
+                );
+              });
+            },
+          },
+        ],
+      };
     },
   };
 }

@@ -19,23 +19,24 @@ this override. Where present, the serializer and UUID overrides use the same
 patched major versions already used by the other sites; builds and tests must
 verify the consumers.
 
-## Residual exceptions
+## December 17, 2026 remediation
 
-Three root packages have scoped exceptions: http-cache-semantics 4.2.0 in the local CLI
-update checker, tinypool 1.1.1 in trusted Docusaurus build workers, and deepmerge
-4.3.1, declared but not imported by the installed SVGR optimizer. These are
-risk acceptances, not patched dependencies or a clean raw npm audit. The exception
-file records their exact advisories, dependency paths, exposure, upstream evidence,
-and a review deadline of November 30, 2026.
+The lockfile includes the six development updates from PR #113 and compatible
+transitive fixes for cross-spawn, glob, HTTP proxy middleware, minimatch, semver,
+terser, webpack dev middleware, and ws. The Docusaurus 3.10.2 Tinypool override
+selects 2.1.2. The CSS selector and development websocket trees select
+css-what 8.1.0 and websocket-driver 0.8.3. Exercise a multi-worker production
+build and the development server when changing these overrides.
 
-An exception matches the package, every root advisory ID, every affected installed
-version, and severity. Unknown advisories, changed versions, unreviewed nested
-copies, and expired exceptions fail the gate. Expired stale entries also fail
-until removed. Re-review the documented path if a consumer or usage changes; the
-gate does not infer application reachability from package names or automatically
-approve future vulnerabilities on an excepted package.
+The old exceptions expired November 30. PR #114 identified the withdrawn
+http-cache-semantics and deepmerge advisories. The refreshed lockfile no longer
+requires an exception for Tinypool, so the allowlist is empty.
 
-## November 10, 2026 PR review
+The gate still matches exact advisory IDs, affected installed versions, and
+severity. Unknown advisories, changed versions, unreviewed nested copies, and
+expired exceptions fail the gate. Expired stale entries also fail until removed.
+
+## Historical review on November 10, 2026
 
 The Playwright update moves the test runner and browser packages to 1.65.0.
 Joi is refreshed within its supported 17.x range to 17.13.9. A Markdownlint-scoped

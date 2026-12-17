@@ -28,9 +28,9 @@ Tiny I2C sensor/driver boards, solder-free sensor chains on dev boards, and incr
 
 1.0 mm pitch — genuinely tiny; distinguish from **GH** (1.25 mm, has a positive latch arm; SH is friction-fit) and from Molex PicoBlade-style 1.25 mm lookalikes. Four positions + the ecosystem branding usually means Qwiic/STEMMA QT. **Grove (Seeed) is a different ecosystem** on its own larger 4-pin 2.0 mm connector — and, unlike Qwiic/STEMMA QT's single fixed I2C convention, **Grove's pinout varies by port type**: the two signal pins carry SCL/SDA on an I2C port, RX/TX on a UART port, and D0/D1 or A0/A1 on digital/analog ports, with power and ground fixed on the other two.[^grove] A cable moved between ecosystems — or between the wrong Grove port types — puts signals where the board doesn't expect them; verify the vendor pinout and connector documentation before mixing.
 
-![Line diagram of a JST SH side-entry SMD connector with pitch arrows and a true-size comparison bar](/img/diagrams/hobby-jst-sh-id.svg)
+![Line diagram of a JST SH side-entry SMD connector with pitch arrows and a smaller reference sketch](/img/diagrams/hobby-jst-sh-id.svg)
 
-*ID marks: 1.0 mm pitch, side-entry SMD, friction fit — note the true-size bar.*
+*A side-entry SMD example with 1.0 mm pitch and friction retention. Both sketches are schematic and have no measurement scale.*
 
 ## Plain STEMMA is not STEMMA QT
 

@@ -26,14 +26,12 @@ This track joined at v0.8 and keeps expanding under the same source discipline a
 
 The names are messy, marketplace titles are unreliable, and “JST” by itself is not an identification. When a mystery connector lands on your bench, run this sequence instead of scrolling until a photo feels right:
 
-1. **Identify the connector family** — not "it looks like a JST," the actual family/series. ([How to identify an unknown connector](identify-unknown-connector.md))
-2. **Measure the pitch** with calipers. ([Pitch: the number that saves you](pitch.md))
-3. **Count positions.**
-4. **Determine the connection type** — wire-to-board, wire-to-wire, or board-to-board.
-5. **Identify the latch/keying** — positive latch, friction fit, polarization bumps.
-6. **Identify the housing and the terminal/contact separately** — they are different part numbers, and both must match the family.
-7. **Verify against a drawing or datasheet** — not a listing photo.
-8. **Buy samples before committing** a whole project or a bulk order.
+1. **Photograph the mating face, latch, and wire entry.** Include a ruler and any molded markings.
+2. **Count positions**, including empty cavities. [Measure the pitch](pitch.md) across several intervals.
+3. **Determine the connection type** — wire-to-board, wire-to-wire, or board-to-board.
+4. **Record the latch, keying, and contact geometry.** Measure the housing if several families share the pitch.
+5. **Use those observations to identify a candidate family.** Follow the [identification workflow](identify-unknown-connector.md) and compare a manufacturer's dimensioned drawing.
+6. **Identify the housing, contacts, and mating half separately.** Verify the pinout and buy samples before committing to a larger order.
 
 :::warning
 

@@ -18,12 +18,12 @@ It's ordinary Ethernet until the cable leaves the clean cabinet. Then the latch,
 ## Avoid this when
 
 - The link stays inside a clean, protected cabinet — a standard RJ45 patch lead may be fine.
-- The interface isn't actually Ethernet (fieldbus/CAN belongs on an [industrial sensor](industrial-sensor.md)-style A-coded connector).
+- The link uses a different protocol. Select the device-specified connector and pin map. Five-position M12 A-coded CANopen and five-position M12 B-coded PROFIBUS are distinct examples.[^fieldbus]
 
 ## Families to start with
 
-- **M12 D-coded** — commonly used for 10/100BASE-TX industrial Ethernet. Not obsolete; the right choice at 10/100.
-- **M12 X-coded** — 8-pin, shielded; used for GbE/10G-class industrial Ethernet.
+- **M12 D-coded** — commonly used for 10/100BASE-TX industrial Ethernet. A candidate for 10/100 when the endpoint interfaces support it.
+- **M12 X-coded** — Eight positions and shielded. Used for GbE/10G-class industrial Ethernet and retained wherever installed equipment requires X coding, including at lower negotiated rates.
 - **Sealed / rugged RJ45** — only where it is genuinely protected and the connector system is rated for it.
 - **On the horizon:** the compact **ix Industrial** interface (IEC 61076-3-124) and **Single Pair Ethernet** connectors (IEC 63171 family) are growing in new industrial equipment — verify ecosystem maturity, cordset availability, and your fleet's tooling before adopting either.
 
@@ -31,7 +31,7 @@ It's ordinary Ethernet until the cable leaves the clean cabinet. Then the latch,
 
 *The same cable, two worlds: M12 X-coded (left — note the X-shaped shield cross separating the four pairs) versus a standard 8P8C/RJ45 plug. Photo: [Anordal](https://commons.wikimedia.org/wiki/File:M12X_vs_8P8C_ethernet_connectors.webp), CC BY-SA 4.0, via Wikimedia Commons.*
 
-See the [M12 deep dive](../engineering/families/08-m12.md) for the D-coded vs. X-coded distinction.
+Start by listing which endpoints are fixed. Record the mechanical interface and pinout at each fixed port, then select a cordset or designed transition that mates at each end. For a designer-controlled port, compare D and X using required line rate, available equipment, spares and upgrade plans. See the [M12 deep dive](../engineering/families/08-m12.md).
 
 ## Search terms
 
@@ -41,7 +41,7 @@ See the [M12 deep dive](../engineering/families/08-m12.md) for the D-coded vs. X
 
 ## Specs to check
 
-- **Data rate** vs. coding — D-coded for 10/100, X-coded for gigabit-class. Match the connector to the rate you actually run.
+- **Link rate and pairs** — verify the required PHY, pair count and mapping through the entire channel. D-coded 10/100BASE-TX uses two pairs. Verify a four-pair path where the selected link or PoE mode requires it.
 - **Cable category and shielding** — the connector *and* the cable assembly both have to support the rate.
 - **Sealing** of the complete mated assembly, and **latch protection**.
 - The overall **connector/cable-assembly rating**, not just the connector in isolation.
@@ -59,7 +59,7 @@ See [What People Forget](../engineering/guide/what-people-forget.md).
 
 ## Common traps
 
-- Using **D-coded for GbE** (D-coded is 10/100 — use X-coded for gigabit-class).
+- Using a two-pair **D-coded path for 1000BASE-T** or specifying D coding to mate directly with an X-coded port.
 - Running **unshielded cable on an X-coded** link, or terminating with no shell bond.
 - Putting a **consumer RJ45 outdoors** and calling it rugged.
 
@@ -77,3 +77,7 @@ See [What People Forget](../engineering/guide/what-people-forget.md).
 - A [cable drawing](../tools/cable-drawing-template.md) and [ICD entry](../tools/connector-icd-template.md).
 
 Related: [Decision Examples](../engineering/guide/09-decision-examples.md) · [M12 deep dive](../engineering/families/08-m12.md).
+
+## Sources
+
+[^fieldbus]: Phoenix Contact, *Data connectors*, M12 pin assignments and wire colors for CANopen and PROFIBUS. Verify the protocol and device documentation before assigning pins. <https://www.phoenixcontact.com/assets/32a4964b-0799-461b-bfa7-faf7a82bae69/index.html>

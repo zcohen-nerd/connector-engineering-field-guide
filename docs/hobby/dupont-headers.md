@@ -32,7 +32,7 @@ Breadboards, Arduino-style headers, Raspberry Pi GPIO jumper wiring, dev-board e
 
 ![Line diagram of a 0.1-inch jumper housing sliding over a square header post, with pitch and friction-only callouts](/img/diagrams/hobby-dupont-id.svg)
 
-*ID marks: 2.54 mm pitch, square posts, friction-only retention — no latch, no polarization.*
+*ID marks: Pitch is 2.54 mm (0.100 in) between post centers. A typical square post is 0.025 in (0.64 mm) wide. Check the actual post and socket fit. See the [Samtec TSW/HTSW drawing](https://suddendocs.samtec.com/catalog_english/htsw_th.pdf#page=1).*
 
 ## What to buy
 

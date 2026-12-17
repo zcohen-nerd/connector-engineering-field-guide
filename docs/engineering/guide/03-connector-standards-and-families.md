@@ -85,7 +85,7 @@ Between hobby connectors (JST, Dupont) and mil-spec circulars (38999) sits a cos
 
 [^dsub]: MIL-DTL-24308K w/Amendment 1 (DLA detail specification, 5 December 2022) — "Connectors, Electric, Rectangular, Nonenvironmental, Miniature, Polarized Shell, Rack and Panel"; scope (§1.1) designates a −55 °C to +125 °C operating range; ruggedized/environmental variants are separately specified. Clauses verified against Rev K w/Amendment 1 via DLA ASSIST QuickSearch (audit 2026-08). <https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=17161>
 
-[^microd]: Glenair, *Micro-D Performance Specifications* (MIL-DTL-83513) — contacts on .050 in (1.27 mm) centers, 3.0 A continuous per contact (−55 to +150 °C), 600 V rms at sea level. <https://www.glenair.com/micro-d/pdf/micro-d-specifications.pdf>
+[^microd]: Glenair, *Micro-D Performance Specifications*, §§3.1.2, 3.1.5 and 3.2.8 — 3.0 A continuous per contact from −55 to +150 °C and 500 mating cycles under the stated test conditions. The 600 V AC rms (sea level) and 150 V AC rms (70,000 ft) figures are dielectric withstand test levels at 60 Hz under EIA-364-20. Verify working voltage for the exact part and application. <https://www.glenair.com/micro-d/pdf/micro-d-specifications.pdf#page=2>
 
 [^deutsch]: TE Connectivity DEUTSCH DT / DTM / DTP series — sealed to IP68; continuous-current ratings ~7.5 A (DTM, size 20), ~13 A (DT, size 16), ~25 A (DTP, size 12). <https://www.te.com/en/products/connectors/automotive-connectors/intersection/deutsch-dtp-connectors.html>
 

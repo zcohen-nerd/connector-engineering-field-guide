@@ -65,7 +65,8 @@ Rated mate/unmate cycles vary widely. Design with margin *below* the rated numbe
 | Family | Typical rated mating cycles |
 |---|---|
 | [Molex Micro-Fit 3.0](../engineering/families/micro-fit.md) | ~30 (up to ~250 with lubricated RMF terminals)[^microfitcyc] |
-| [MIL-DTL-38999](../engineering/families/07-mil-dtl-38999.md) / [MIL-DTL-26482](../engineering/families/mil-dtl-26482.md) | 500[^milcyc] |
+| [MIL-DTL-38999](../engineering/families/07-mil-dtl-38999.md) | 500 for the cited Series III standard contacts[^milcyc] |
+| [MIL-DTL-26482 Series 2](../engineering/families/mil-dtl-26482.md) | 250 minimum (MS3475 RFI plug), 500 minimum (MS3476 standard plug)[^m26482cyc] |
 | Micro-D (MIL-DTL-83513) | 500[^milcyc] |
 | D-sub (MIL-DTL-24308) | 500[^milcyc] |
 | M12 (screw-lock) | > 100 (per datasheet)[^m12cyc] |
@@ -85,6 +86,8 @@ When this guide conflicts with a manufacturer datasheet, applicable standard, cu
 
 ## Sources
 
+[^m26482cyc]: Aero-Electric, *MIL-DTL-26482 Series 2* catalog, printed p. 127 — 250 mating cycles minimum for MS3475 RFI plugs and 500 minimum for MS3476 standard plugs. Suggested sea-level AC rms operating voltage is 600 V (service rating I) or 1,000 V (service rating II). DC guidance and dielectric test voltages have separate columns. <https://www.aero-electric.com/PDF/MIL-DTL-26482%20Series%202.pdf#page=2>
+
 [^glenaircontacts]: Glenair, *MIL-DTL-38999 Contact Performance Specifications* — the current-rating table distinguishes crimp and hermetic construction (size 16: 13 A and 10 A respectively); the separate contact-resistance table is labeled H/N/Y. These tables do not establish an application's ampacity, and the test wire sizes are not crimp-barrel wire ranges. <https://www.glenair.com/mil-dtl-38999/pdf/contact-performance-spec.pdf>
 
 [^radsok]: Amphenol Aerospace, *High-Power 38999 / RADSOK* — RADSOK high-current contacts are rated roughly 70–250 A per contact (≈240–1000 A per connector) and are used to add dedicated power paths on the MIL-DTL-38999 platform. Contact size alone does not set safe current; use the manufacturer derating data, and do not parallel contacts unless the manufacturer/application supports it and the design is reviewed. <https://www.amphenol-aerospace.com/products/high-power-38999>
@@ -95,11 +98,11 @@ When this guide conflicts with a manufacturer datasheet, applicable standard, cu
 
 [^microfitcyc]: Molex, *Micro-Fit 3.0 Connector System Product Family* — durability typically 30 cycles (up to ~250 with factory-lubricated RMF terminals). <https://www.content.molex.com/dxdam/literature/987650-5984.pdf>
 
-[^milcyc]: 500-cycle durability is specified per family: MIL-DTL-38999 — Amphenol Series III catalog lists "standard 500 cycle contacts" <https://amphenol-in.com/wp-content/uploads/2024/12/MIL-38999-Sr-III-AC38907-0317.pdf>; MIL-DTL-26482 Series 2 — ≥ 500 mating cycles per the Aero-Electric catalog <https://www.aero-electric.com/PDF/MIL-DTL-26482%20Series%202.pdf>; MIL-DTL-83513 Micro-D — 500 cycles per the Glenair performance spec §3.2.8 <https://www.glenair.com/micro-d/pdf/micro-d-specifications.pdf>; MIL-DTL-24308 D-sub — 500 mating/unmating cycles per MIL-DTL-24308K w/Amendment 1 (requirement §3.5.16, test §4.5.18; verified audit 2026-08) — DLA ASSIST <https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=17161>.
+[^milcyc]: 500-cycle durability is specified per family: MIL-DTL-38999 — Amphenol Series III catalog lists "standard 500 cycle contacts" <https://amphenol-in.com/wp-content/uploads/2024/12/MIL-38999-Sr-III-AC38907-0317.pdf>; MIL-DTL-83513 Micro-D — 500 cycles per the Glenair performance spec §3.2.8 <https://www.glenair.com/micro-d/pdf/micro-d-specifications.pdf>; MIL-DTL-24308 D-sub — 500 mating/unmating cycles per MIL-DTL-24308K w/Amendment 1 (requirement §3.5.16, test §4.5.18; verified audit 2026-08) — DLA ASSIST <https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=17161>.
 
 [^m12cyc]: Turck M12 cordset RK 4.5T-5 — mechanical life > 100 mating cycles. <https://www.turck.us/datasheet/_us/edb_U2188-94_eng_us.pdf>
 
-[^deutschcyc]: DEUTSCH DRC series — durability evaluated at 100 cycles of engagement/disengagement. A family-level field-service figure, not a rating for other DEUTSCH series or exact parts; the contrast with the ≥ 500-cycle mil circulars is the point. TE DRC product page and distributor technical summary: <https://www.te.com/en/products/connectors/automotive-connectors/intersection/deutsch-drc-connectors.html>, <https://www.deutschconnectors.com.au/deutsch-connectors/deutsch-drc-series-connectors.html>. See the [DEUTSCH deep dive](../engineering/families/deutsch.md).
+[^deutschcyc]: DEUTSCH DRC series — durability evaluated at 100 cycles of engagement/disengagement. A family-level field-service figure, not a rating for other DEUTSCH series or exact parts; verify the plug-specific durability before comparing it with a mil circular. TE DRC product page and distributor technical summary: <https://www.te.com/en/products/connectors/automotive-connectors/intersection/deutsch-drc-connectors.html>, <https://www.deutschconnectors.com.au/deutsch-connectors/deutsch-drc-series-connectors.html>. See the [DEUTSCH deep dive](../engineering/families/deutsch.md).
 
 [^hancyc]: HARTING's own product page for the Han E 16-pole insert (09330162601) states 500 mating cycles (16 A, 500 V). <https://www.harting.com/en-US/p/Han-E-16-Pos-M-Insert-Screw-09330162601> The Han HMC (High Mating Cycle) series is designed for 10,000+ mating cycles (HARTING Han HMC product page: <https://www.harting.com/en-US/s/han-hmc>).
 

@@ -24,7 +24,7 @@ If somebody says “industrial sensor cable,” this is probably the lane they m
 
 ## Families to start with
 
-- **M12 A-coded** — 4-pin A-coded is extremely common for basic DC sensors; 3/4/5/8-pin variants cover most sensor/actuator/IO-Link needs.
+- **M12 A-coded** — 4-pin A-coded is common for basic DC sensors. For IO-Link, check the electrical port class and cordset wiring before selecting the position count.
 - **M8** — for small sensors where an M12 is physically too large (less current, fewer pins, smaller cable). See [M8 — the smaller sibling](../engineering/families/08-m12.md#86-m8--the-smaller-sibling).
 - **7/8-inch "mini-change"** — the larger US-heritage circular for sensor/actuator *power* distribution; you'll meet it on splitter boxes and older North American plants.
 - **DIN 43650 valve connectors ("Form A/B/C")** — the standard rectangular interface on solenoid valves and pressure switches; frequently the *other* connector on the same machine as your M12s.
@@ -48,7 +48,7 @@ See the [M12 deep dive](../engineering/families/08-m12.md) for coding and pinout
 - **Current** per contact — A-coded connectors are commonly in a low-single-digit-amp class, but the exact figure is connector/cable/temperature dependent; confirm the datasheet (see [M12 §8.1](../engineering/families/08-m12.md)).
 - **IP rating** of the *complete, mated* assembly — and whether the unmated panel side is sealed only when capped.
 - **Coupling torque** — an example value only; use the manufacturer's number and a torque tool.
-- **Cable OD** vs. the gland range, and **vibration** requirement.
+- **IO-Link** — record master and device port classes, the use of pins 2 and 5, the auxiliary supply and return if required, and the actual cordset wiring. See [IO-Link port classes](../engineering/families/08-m12.md#io-link-port-classes). vs. the gland range, and **vibration** requirement.
 - **Signal level** — a 24 V switched sensor line is forgiving; mV analog or high-resolution measurement lines need low-level performance evidence, a suitable plating system, stable mechanics, and a defined signal error budget ([low-level signal contacts](../engineering/topics/low-level-signal-contacts.md)).
 
 ## Parts people forget

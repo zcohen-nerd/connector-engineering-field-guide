@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 208" width="640" height="208" font-family="Arial, Helvetica, sans-serif">
+  <title>JST XH bench pigtail net drawing XH-01 Rev A</title>
+  <desc>J1 pin 1 mates with P1 cavity 1 and goes to the red lead. Pin 2 mates with cavity 2 and goes to the black lead. Both wires are cut to 150 plus or minus 5 millimeters before stripping.</desc>
+  <rect width="640" height="208" rx="9" fill="white" stroke="#bac4ce"/>
+  <g font-size="14" fill="#102040" text-anchor="middle">
+    <text x="320" y="26" font-size="16" font-weight="bold">XH-01 Rev A · Logical wiring</text>
+    <text x="105" y="54">J1 · PCB header</text>
+    <text x="235" y="54">P1 · Wire housing</text>
+    <rect x="54" y="66" width="102" height="73" rx="4" fill="#f4f7fb" stroke="#102040"/>
+    <rect x="184" y="66" width="102" height="73" rx="4" fill="#f4f7fb" stroke="#102040"/>
+    <text x="105" y="92">Pin 1</text>
+    <text x="105" y="124">Pin 2</text>
+    <text x="235" y="92">Cavity 1</text>
+    <text x="235" y="124">Cavity 2</text>
+    <path d="M156 88 H184 M156 120 H184" stroke="#102040" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M286 88 H462 M286 120 H462" stroke="#102040" stroke-width="2" fill="none"/>
+    <text x="474" y="92" text-anchor="start">W1 red · +5 V</text>
+    <text x="474" y="124" text-anchor="start">W2 black · 0 V</text>
+    <text x="320" y="165" font-weight="bold">Both wires: cut length 150 ± 5 mm before stripping</text>
+    <text x="320" y="191" font-size="12">Logical positions only. Use the JST drawing to locate circuit 1 on the physical header.</text>
+  </g>
+</svg>

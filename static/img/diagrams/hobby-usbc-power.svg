@@ -29,7 +29,7 @@
   <text x="135" y="226" text-anchor="middle" font-size="12" fill="#3b4453">do not duplicate internal Rd</text>
 
   <!-- Panel 2: source-side Rp advertisement -->
-  <text x="380" y="66" text-anchor="middle" font-size="12" fill="#3b4453">the source's Rp advertises:</text>
+  <text x="380" y="66" text-anchor="middle" font-size="12" fill="#3b4453">example Rp values for pull-ups to 5 V</text>
   <text x="380" y="100" text-anchor="middle" font-size="13" fill="#3b4453">56 k&#937; &#8594; default USB current</text>
   <text x="380" y="126" text-anchor="middle" font-size="13" fill="#3b4453">22 k&#937; &#8594; 1.5 A @ 5 V</text>
   <text x="380" y="152" text-anchor="middle" font-size="13" font-weight="bold" fill="#102040">10 k&#937; &#8594; 3 A @ 5 V</text>

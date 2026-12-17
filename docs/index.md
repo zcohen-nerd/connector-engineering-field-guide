@@ -12,6 +12,15 @@ sidebar_label: All Guides
 
 Two guides, one site. Pick the one that matches what you're building. They cross-link where it matters, and they both follow the same rule: **the datasheet, standard, and requirement always win over anything written here.**
 
+## Start with your task
+
+<ul class="cn-field-tasks">
+<li><a href="hobby/identify-unknown-connector">Identify a connector</a><span>Use pitch, position count, and keying to narrow the family.</span></li>
+<li><a href="decision-paths">Select a connector</a><span>Start from the interface and the conditions it must survive.</span></li>
+<li><a href="tools/harness-inspection-checklist">Inspect a harness</a><span>Check the parts, terminations, and pinout before release.</span></li>
+<li><a href="search">Search by part number</a><span>Look up a family, marking, or tool across both guides.</span></li>
+</ul>
+
 :::note[v1.0 — Source-Verified Release]
 
 “Source-Verified Release” is the historical v1.0 release name, not a claim that every source interpretation or example is complete. Deferred items remain unverified; see the [content correction record](appendix/source-notes.md#content-corrections-2026-10-04).
@@ -21,7 +30,7 @@ The source-verification milestone shipped with v1.0; the guide is continuously r
 :::
 
 <div class="cn-home-gallery" aria-label="Examples of connector topics covered by the field guides">
-<a class="cn-home-gallery-item" href="hobby/families">
+<a class="cn-home-gallery-item" href="hobby/families#ffc--fpc-flat-flex-cables">
 <img src="img/photos/responsive/zif-connector-ffc-640w.webp" srcset="img/photos/responsive/zif-connector-ffc-320w.webp 320w, img/photos/responsive/zif-connector-ffc-480w.webp 480w, img/photos/responsive/zif-connector-ffc-640w.webp 640w, img/photos/responsive/zif-connector-ffc-800w.webp 800w" sizes="(max-width: 600px) 46vw, 185px" width="1614" height="1064" loading="lazy" decoding="async" alt="Two flat-flex cables with exposed contacts in front of matching ZIF board connectors" />
 <span class="cn-home-gallery-copy"><strong>Board-level</strong><small>FFC / ZIF identification</small></span>
 <span class="cn-home-gallery-credit">Zeroping · CC0</span>

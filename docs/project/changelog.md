@@ -9,6 +9,23 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Field reference
+
+- Added task links and local part-number search across both guides.
+- Added a JST XH bench pigtail build with exact parts, wiring and acceptance criteria. Added requirements and evidence reviews to the existing examples.
+- Added a narrow and print comparison layout from the desktop matrix, with a downloadable CSV worksheet.
+- Added build checks for repeated M12, Micro-D and MIL-DTL-26482 claims and expanded browser coverage for frequently used field pages.
+
+### Connector selection corrections
+
+- Clarified Micro-D dielectric withstand test levels and the separate working-voltage check.
+- Corrected the DC barrel polarity diagram so each sign connects to the appropriate contact.
+- Added IO-Link port-class and cordset checks. Marked the M12 sensor example provisional until tool-free coupling and physical mis-mating prevention are demonstrated.
+- Documented Anderson housing compatibility exceptions and linked example PP15/45 terminals to their approved wire ranges.
+- Distinguished 26482 plug-specific durability and sea-level voltage guidance. Added documented M12 power-contact arrangements and scoped ingress claims to the supporting configuration.
+- Matched Ethernet selection to fixed device ports, separated CAN protocol from M12 coding, and documented separate Micro-Fit BOMs.
+- Corrected the 38999, 0.100 in header, JST SH, USB-C and backshell illustrations and captions.
+
 ### Sourced teaching photographs
 
 - Added four licensed Commons photos: a PH-style board header, loose Molex housings/contacts/tooling, exposed braid/foil cable construction, and a heat-damaged ferrule. Captions distinguish physical examples from compatibility, performance, and acceptance evidence.

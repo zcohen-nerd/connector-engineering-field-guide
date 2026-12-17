@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "prebuild": "npm run validate-images",
+    "prebuild": "npm run validate-images && npm run validate:claims",
     "start": "docusaurus start",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
@@ -21,7 +21,8 @@
     "lint": "eslint .",
     "lint:md": "node scripts/changed-files.mjs --ext .md,.mdx --run \"markdownlint-cli2\"",
     "lint:md:all": "markdownlint-cli2 \"**/*.md\" \"**/*.mdx\"",
-    "validate": "node scripts/bump-version.mjs --check && node scripts/validate-build.mjs",
+    "validate:claims": "node scripts/check-reviewed-claims.mjs",
+    "validate": "node scripts/bump-version.mjs --check && npm run validate:claims && node scripts/validate-build.mjs",
     "verify": "npm run format:check && npm run typecheck && npm run lint && npm run lint:md && npm run validate",
     "test:e2e": "playwright test --config e2e/playwright.config.ts",
     "test:a11y": "playwright test --config e2e/playwright.config.ts a11y",

@@ -36,7 +36,7 @@ Apart from the sourced Anderson Powerpole example below, **this page gives no cu
 
 ## The one sourced row: Anderson Powerpole
 
-Anderson Power Products' PP15/45 Powerpole family is the documented outlier in this landscape: **15 A, 30 A, and 45 A contacts all share the same genderless housing**, covering #20 through #10 AWG, with the series rated up to 55 A per pole per Anderson's product specifications — and housings dovetail together so you build multi-pole connectors from single poles.[^pp1545] That's why bench supplies and radio shacks standardize on it. The trap is the flip side of genderless: nothing but your **assembly convention** (the agreed red/black stacking arrangement) polarizes the connection. The full system — the family ladder above 45 A, the standardized orientation, assembly discipline, and the extra checks needed for signal duty — now has its own page: the [Anderson Powerpole deep dive](anderson-powerpole.md).
+Anderson Power Products' PP15/45 Powerpole family is the documented outlier in this landscape: it offers **genderless, dovetail housings and multiple contact barrels**, covering #20 through #10 AWG across the contact lineup, with the series rated up to 55 A per pole per Anderson's product specifications — and housings dovetail together so you build multi-pole connectors from single poles.[^pp1545] That's why bench supplies and radio shacks standardize on it. The trap is the flip side of genderless: the **assembly convention** (the agreed red/black stacking arrangement) sets polarity. Check the exact housing style first. Standard and finger-proof PP15/45 housings cannot mate. The full system — the family ladder above 45 A, the standardized orientation, assembly discipline, and the extra checks needed for signal duty — now has its own page: the [Anderson Powerpole deep dive](anderson-powerpole.md).
 
 ## Before changing a battery connector
 
@@ -67,7 +67,7 @@ Anderson PP15/45 figures are cited to Anderson's own product specifications,[^pp
 
 ## Sources
 
-[^pp1545]: Anderson Power Products, *Powerpole® PP15/45 Series* product specification — the smallest Powerpole housings; 15 A / 30 A / 45 A wire and PCB contacts share the same housings; wire sizes #20 through #10 AWG; rated up to 55 A per pole; genderless housings with dovetails for stacking multi-pole arrangements. Contact plating and mating-cycle ratings are configuration-specific; see the [Powerpole deep dive](anderson-powerpole.md). <https://p1.aprimocdn.net/idealindustries/5d665ad6-38c3-4088-98b6-b3f0007370ef/ap-web_product-assets_default_data-sheets_DS-PP1545_Original%20file.pdf>
+[^pp1545]: Anderson Power Products, *Powerpole® PP15/45 Series* product specification — the smallest Powerpole housings; check standard versus finger-proof housings and the wire range for each contact; the lineup spans #20 through #10 AWG; rated up to 55 A per pole; genderless housings with dovetails for stacking multi-pole arrangements. Contact plating and mating-cycle ratings are configuration-specific; see the [Powerpole deep dive](anderson-powerpole.md). <https://p1.aprimocdn.net/idealindustries/5d665ad6-38c3-4088-98b6-b3f0007370ef/ap-web_product-assets_default_data-sheets_DS-PP1545_Original%20file.pdf>
 
 [^amass]: Amass Connectors — official manufacturer site of Changzhou Amass Electronics (originator of the XT series; its catalog also covers the MR/MT motor-trio ecosystem). Ratings for genuine AMASS XT parts are sourced on the [XT page](xt-connectors.md). <https://www.amassconnectors.com/>
 

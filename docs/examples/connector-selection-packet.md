@@ -33,7 +33,7 @@ A small outdoor field robot has a **removable sensor/control module**. When the 
 
 | Item | Value / decision | Notes |
 | --- | --- | --- |
-| Subsystem boundary | Robot chassis harness ↔ removable module | One clean disconnect at the module face |
+| Subsystem boundary | Robot chassis harness ↔ removable module | One service location at the module face. The selected architecture uses two connector operations at that location. |
 | Environment | Outdoor, dust + splash, moderate vibration | Target sealed when mated; capped when unmated |
 | Power | 24 VDC nominal input | Size current against the contact derating curve — *not assumed here* |
 | Discrete I/O | Two 24 V-class discrete inputs and one sinking discrete output; thresholds/current limits TBD | Direction defined relative to the module; interface circuits require verification |
@@ -48,7 +48,7 @@ A small outdoor field robot has a **removable sensor/control module**. When the 
 At least three families are worth a look before committing:
 
 - **Sealed automotive (Deutsch DT / DTM / DTP)** — sealed, hand-crimpable, cheap, ubiquitous. See [rugged-on-a-budget](../decision-paths/rugged-on-a-budget.md) and the [DEUTSCH Deep Dive](../engineering/families/deutsch.md).
-- **M12 (A-coded + a separate coded connector for CAN)** — clean COTS ecosystem, molded cordsets. See [industrial sensor](../decision-paths/industrial-sensor.md).
+- **M12** — molded cordsets for separate interfaces. For the CAN interface, record protocol, mechanical coding, position count and pin map separately. For example, a CANopen device may specify an M12 A-coded five-position connector with its documented CANopen pinout. See [industrial sensor](../decision-paths/industrial-sensor.md).
 - **MIL-DTL-38999** — rugged and configuration-controlled, but overkill here. See the [38999 deep dive](../engineering/families/07-mil-dtl-38999.md).
 - **Industrial rectangular / Han-style** — great for serviceable modules, but large for a small robot. See [removable machine module](../decision-paths/removable-machine-module.md).
 
@@ -59,7 +59,7 @@ Qualitative scoring — no fake precision. `+` favorable, `~` acceptable/depends
 | Candidate | Why it fits | Why it may not fit | Tooling / assembly | Sealing / serviceability | Cost / availability | Decision |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Deutsch DT/DTM/DTP** | Sealed, hand-crimpable, service access at both ends; power + signal covered by one family | Not a mil ecosystem; no EMI backshell ecosystem | `+` low-cost hand tools | `+` sealing per exact assembly; front-actuated release, rear withdrawal | `+` cheap, widely stocked, second-sourced | **Selected** |
-| **M12 (A-coded + CAN-coded)** | Clean COTS, molded cordsets, sealed | Two+ connectors for this mix; per-connector pin/current limits; more connectors on the panel | `~` cordsets easy; field-wireable fiddly | `+` IP67 sealed when mated | `~` low-cost but more connectors | Backup |
+| **M12 (separate power and signal/CAN interfaces)** | Clean COTS, molded cordsets, sealed | Two+ connectors for this mix; per-connector pin/current limits; more connectors on the panel | `~` cordsets easy; field-wireable fiddly | `+` verify ingress rating for each mated pair | `~` low-cost but more connectors | Backup |
 | **MIL-DTL-38999** | Rugged, keyed, config-controlled | Cost, tooling, lead time all unjustified with no requirement driving them | `−` positioner/insert tooling | `+` sealed, but far beyond need | `−` expensive, long lead | Rejected |
 | **Industrial rectangular / Han** | Serviceable, mixed media in one housing | Too large/heavy for a small robot module | `~` insert tooling | `+` serviceable | `~` mid cost, bulky | Rejected |
 
@@ -77,7 +77,7 @@ Qualitative scoring — no fake precision. `+` favorable, `~` acceptable/depends
 - **Smaller, cheaper housings** — two small sealed connectors are easier to route, seal, and hand-crimp than one dense mixed one.
 - **Failure isolation** — separate harnesses can simplify fault isolation and routing, but add interfaces and service actions. Compare those failure opportunities with the single-connector option.
 
-The cost is **two disconnects instead of one** and **two caps** — acceptable here. If panel space were extremely tight, a single mixed connector with documented power/signal segregation would be the trade the other way.
+The cost is **two connector operations at the same service location** and two caps. If service requires a single operation, reopen this selection. If panel space were extremely tight, a single mixed connector with documented power/signal segregation would be the trade the other way.
 
 ## 5. Pinout
 
@@ -138,8 +138,16 @@ Every required line must become a real orderable item. The placeholders below ar
 | Crimp tool + die/positioner | for contact size | for contact size |
 | Extraction tool | for the retention system | for the retention system |
 | Cable | power cable | shielded cable w/ a twisted pair |
+| Shield termination hardware | — | Chassis-entry and module-entry clamps sized for the cable braid and mounting surface, with approved fasteners |
+| Enclosure bonding hardware | — | Dedicated module-to-chassis bond conductor, terminations, and mounting hardware per the bonding drawing |
 | Labels / heat-shrink markers | both ends | both ends |
 | Boot / heat-shrink (if used) | as needed | as needed |
+
+### Service procedure for this architecture
+
+Use the approved isolation procedure for the 24 V feed and external I/O sources. With the interface safe to disconnect, unmate J1 and J2 at the module face and fit their caps. Release only the shield clamps and enclosure bond connections called out in the removal drawing. Keep the cable braid and bonding surfaces protected during service.
+
+After installing the module, restore its dedicated enclosure bond and the specified chassis-entry and module-entry shield clamps. Verify the connections and record the specified bond and shield continuity results before re-energizing. Inspect the connectors and cable routing, remove the caps, and verify the correct mates and restored strain relief. The assembly drawing must identify the hardware, locations, and verification criteria for the clamps and bond before this procedure can be released.
 
 ## 7. Cable drawing notes
 
@@ -187,6 +195,17 @@ Use the [ICD template](../tools/connector-icd-template.md) for the full form.
 - [ ] **Workmanship/acceptance standard** named (IPC/WHMA-A-620 or the program/customer equivalent) along with the crimp tool and inspection criteria
 
 Run the full [design review checklist](../tools/design-review-checklist.md) before sign-off.
+
+### Requirements and evidence at review
+
+| Requirement | Evidence in this packet | Result | Remaining evidence |
+| --- | --- | --- | --- |
+| One service location at the module face | Two removable interfaces in the selected architecture | Allocated | Show access, clamp and bond removal, and reconnect sequence in the service drawing |
+| Outdoor splash, dust and vibration | Environmental target and cap strategy in the ICD | Open | Exact mated/capped assemblies and environment evidence |
+| 24 V, discrete I/O and CAN | Pinout and isolated field-I/O architecture | Allocated | Load and fault budgets, device schematics, wire ratings and bus test |
+| Separate signal reference, shield and enclosure bond | Return-path diagram, BOM and service procedure | Allocated | Exact bonding hardware, current paths and measured EMC/bonding evidence |
+| Wrong mates physically blocked | Mating-pair requirement in ICD | Open | Exact housings/keys and physical cross-mating check |
+| Field-serviceable contacts | Face release and rear withdrawal in the service model | Allocated | Confirm exact contact, tool and access on an assembled sample |
 
 ## 10. What would change if…
 

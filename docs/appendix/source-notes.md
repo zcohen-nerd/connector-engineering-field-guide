@@ -55,6 +55,22 @@ This pass addresses the December 2026 audit against repository revision `1a0f1c4
 | DTM and DTP wedgelock prefixes | Distributor listings of TE DEUTSCH `W2S`, `WM-2S`, `WP-2S` | [DEUTSCH §7](../engineering/families/deutsch.md#7-decoding-a-part-number-worked-example) and decode worksheet | Distributor listings, identification only — flagged for replacement with a TE-authored document |
 | MIL-DTL-26482 Series 2 part-number fields | Aero-Electric Series 2 catalog, printed p. 128 | [26482 page](../engineering/families/mil-dtl-26482.md#decoding-an-ms-part-number): worked decode | One manufacturer's presentation of the MS fields; verify against the controlling specification revision |
 | RF family frequency ceilings | Amphenol RF FAQ, product news (29 July 2020), series overview, and a distributor-hosted solution guide (January 2019) | [RF path](../decision-paths/rf-gps-radio.md#typical-family-frequency-ceilings): screening table added. **This reverses the earlier number-free policy for RF**, recorded in §4 below | One manufacturer's standard lines; no cable, launch, or assembly performance implied |
+| DEUTSCH solid contact part numbers, wire ranges, and DT seal ranges | DigiKey TechForum contact list; TE HDT-48-00 instruction sheet 0425-071-0000 Rev D; TE DT datasheet (published August 2024), p. 2; distributor listings for two part numbers | [DEUTSCH §3](../engineering/families/deutsch.md#solid-contact-part-numbers-wire-ranges-and-seal-fit) and the [sealed DT disconnect example](../examples/deutsch-dt-sealed-pigtail.md) | TE application specification 114-151004 could not be retrieved; part numbers partly rest on distributor references and need owner confirmation before anyone orders from the example |
+| New topic pages: corrosion and plating, backshell selection, crimp tooling, wire and cable, underwater connectors | Sources listed on each page: manufacturer catalogs and guides, DLA and NASA public documents, tool-maker data sheets | [Corrosion](../engineering/topics/corrosion-and-plating.md), [backshells](../engineering/topics/backshell-selection.md), [crimp tooling](../engineering/topics/crimp-tooling.md), [wire and cable](../engineering/topics/wire-and-cable.md), [underwater](../engineering/topics/underwater-connectors.md) | Decision logic is engineering judgment. Cited figures are examples from summaries and catalogs, not specification text. The underwater page quotes no ratings and rests largely on judgment |
+
+### Archived copies of third-party-hosted sources
+
+Several citations point at manufacturer-authored documents on hosts the manufacturer does not control. The Internet Archive's availability service was queried on 2026-12-18 for each. Where a capture exists it is recorded here as a fallback; the live link remains the citation. Rows marked “none found” need a capture saved by the owner.
+
+| Document | Live host | Archived capture |
+|---|---|---|
+| Amphenol AC38907 Series III catalog, Rev 03/17 | amphenol-in.com | [2026-05-17](http://web.archive.org/web/20260517203717/https://amphenol-in.com/wp-content/uploads/2024/12/MIL-38999-Sr-III-AC38907-0317.pdf) |
+| TE DEUTSCH HDT-48-00 instruction sheet | deutschconnector.com | [2021-09-18](http://web.archive.org/web/20210918043309/https://www.deutschconnector.com/downloads/HDT-48-00%20Instructions.pdf) — confirm it is the same revision before relying on it |
+| TE DEUTSCH DT-RT1 instruction sheet 408-151008 | deutschconnector.com | [2025-12-25](http://web.archive.org/web/20251225075417/https://www.deutschconnector.com/downloads/DT-RT1%20Instructions.pdf) |
+| TE DEUTSCH Autosport catalog | cdn.wirecare.com | A capture dated 2023-06-07 is reported; link not recorded here |
+| AMASS product catalog (XT ratings) | wmsc.lcsc.com | None found |
+| AMASS XT60E-M specification | shoptronica.com | None found |
+| Amphenol 38999 catalog (2016), HD insert note | static6.arrow.com | None found |
 
 ## Recurring claim checks
 

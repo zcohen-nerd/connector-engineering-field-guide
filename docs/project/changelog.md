@@ -9,6 +9,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### New topic pages and a closed example (2026-12-18)
+
+- Added five professional-track topic pages: [Corrosion, Shell Finish, and Dissimilar Metals](../engineering/topics/corrosion-and-plating.md), [Backshell Selection](../engineering/topics/backshell-selection.md), [Crimp Tooling for Machined Contacts](../engineering/topics/crimp-tooling.md), [Wire and Cable Selection](../engineering/topics/wire-and-cable.md), and [Underwater and Pressure-Rated Connectors](../engineering/topics/underwater-connectors.md).
+- Added a closed professional example, the [sealed DEUTSCH DT four-way disconnect](../examples/deutsch-dt-sealed-pigtail.md), with exact part numbers and an acceptance record.
+- Added solid contact part numbers, wire ranges, and N-seal and E-seal insulation ranges to the DEUTSCH deep dive.
+
 ### Audit corrections (2026-12-18)
 
 - Corrected the 38999 shell-size table: contact spans now come from standard insert arrangements, and plug diameters for shells 17–25 match the cited catalog.

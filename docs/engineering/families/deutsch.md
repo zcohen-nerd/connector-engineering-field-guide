@@ -89,6 +89,22 @@ A "13 A" size-16 contact does not promise 13 A in *your* connector. Derate for b
 
 :::
 
+### Solid contact part numbers, wire ranges, and seal fit
+
+Three things have to agree before a DT-family contact is ordered: the contact's wire range, the housing's rear-seal range, and the wire's finished diameter. Common nickel-plated solid contacts:[^dtcontacts]
+
+| Contact size | Solid pin | Solid socket | Wire range | Variants |
+|---|---|---|---|---|
+| 20 | `0460-202-20141` | `0462-201-20141` | 20 AWG | 16–18 AWG: `0460-010-20141` / `0462-005-20141` |
+| 16 | `0460-202-16141` | `0462-201-16141` | 16–20 AWG | 14 AWG: `0460-215-16141` / `0462-209-16141` |
+| 12 | `0460-204-12141` | `0462-203-12` series | 12–14 AWG | — |
+| 8 | `0460-204-08141` | Confirm in TE's listing | 8–10 AWG | — |
+| 4 | `0460-204-0490` | Confirm in TE's listing | 6 AWG | — |
+
+For the DT housing, TE publishes two rear-seal options: the **N-seal** accepts insulation from 2.23 to 3.68 mm, and the **E-seal** accepts 1.35 to 3.05 mm, both for 14 to 20 AWG conductors.[^dtseal] Thin-wall wire often falls below the N-seal minimum, which is how a correctly crimped, correctly assembled DT ends up leaking. Unused size-12 and size-16 cavities take sealing plug `114017`.[^dtcontacts]
+
+The [sealed DT disconnect example](../../examples/deutsch-dt-sealed-pigtail.md) works this check through to a bill of materials, and [Wire and Cable Selection](../topics/wire-and-cable.md) gives the general method.
+
 ## 4. The contact-system trap: solid vs. stamped-and-formed
 
 This is the DEUTSCH equivalent of the [26482 Series 1 vs Series 2 trap](mil-dtl-26482.md#5-series-and-termination-traps). The same housings accept two different contact lines, and the lines do not share tooling:[^dtool]
@@ -196,6 +212,10 @@ Every figure on this page is a family-level orientation value quoted from public
 [^autosport]: TE Connectivity, *DEUTSCH Autosport Interconnection Solutions* catalog — AS series in four shell styles and five keyway orientations with arrangements up to 128 ways; variants include ASL (MicroLITE), ASDD (double density), ASX (Micro XtraLITE — #2 shell, size 24 contacts, ~3 A, 24–30 AWG), and ASHD (heavy duty, battery/starter/ERS applications). <https://cdn.wirecare.com/assets/pdfs/pages/customer-service/catalog-deutsch-autosport.pdf>
 
 [^atseries]: Amphenol Sine Systems AT / ATM / ATP / AHD series — marketed as intermateable, interchangeable equivalents of DEUTSCH DT / DTM / DTP / HD respectively; verify contact, seal, and tooling compatibility for any mixed-vendor interface against both manufacturers' documentation. <https://www.amphenol-sine.com/atm-series>, <https://www.chiefenterprises.com/chief-blog/are-amp-and-deutsch-connectors-interchangeable/>
+
+[^dtcontacts]: DEUTSCH solid contact part numbers and wire ranges — DigiKey TechForum, *Common Contacts for TE ICT Deutsch Housings* (distributor technical reference) <https://forum.digikey.com/t/common-contacts-for-te-ict-deutsch-housings/466>; TE HDT-48-00 instruction sheet, document 0425-071-0000 Rev D, which names the `0460-202-20`, `0462-201-20`, `0460-215-16`, `0462-209-16`, `0460-204-12`, and `0462-203-12` contact series and lists 22–20 AWG for size-20 contacts (manufacturer-authored, distributor-hosted copy) <https://www.deutschconnector.com/downloads/HDT-48-00%20Instructions.pdf>; TE product page for `0462-209-16141` <https://www.te.com/global-en/product-0462-209-16141.html>; distributor listings for `0462-201-16141` and sealing plug `114017`, identification only <https://www.wirecare.com/product-lines/dt-series-connector>. A TE application specification (114-151004) governs; confirm against it before ordering. Checked 2026-12-18.
+
+[^dtseal]: TE Connectivity, *DEUTSCH DT* connector datasheet (ict-deutsch-ds-a4-en-0224, published August 2024), p. 2 — N-seal insulation diameter 0.088–0.145 in (2.23–3.68 mm), E-seal 0.053–0.120 in (1.35–3.05 mm), conductor range 14–20 AWG. <https://www.te.com/content/dam/te-com/documents/industrial-and-commercial-transportation/global/ict-deutsch-DT-ds-a4-en-0224.pdf>
 
 [^wedgepn]: Wedgelock part-number prefixes by series, from distributor listings of TE Connectivity DEUTSCH parts (part-number identification only, not design authority): `W2S` listed for the DT series 2-way plug, `WM-2S` for the DTM series plug, `WP-2S` for the DTP series plug. Confirm the wedgelock for the exact housing in TE's current literature. Checked 2026-12-18. <https://uk.rs-online.com/web/p/automotive-connector-accessories/1878698>, <https://uk.rs-online.com/web/p/automotive-connector-accessories/7242311>, <https://uk.rs-online.com/web/p/automotive-connector-accessories/0304910>
 

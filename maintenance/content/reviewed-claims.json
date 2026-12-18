@@ -1,10 +1,10 @@
 {
   "m12Codings": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "canonical": "docs/engineering/families/08-m12.md",
     "copies": ["docs/tools/m12-coding-cheat-sheet.md"],
     "dependentVisuals": ["static/img/diagrams/m12-coding-faces.svg"],
-    "quantity": "Position counts by coding, rated current and voltage for the cited power variants, and supported Ethernet channel classes",
+    "quantity": "Position counts by coding, rated current and voltage for the cited power and hybrid variants, and supported Ethernet channel classes",
     "units": "contacts, A, V, Mbit/s, Gbit/s",
     "conditions": "Selection examples. Verify exact contact layout, mating pair, wiring and assembly rating. FE and PE are separate contact functions.",
     "sources": [
@@ -27,6 +27,11 @@
         "document": "Binder M12 S, T, K and L and Phoenix Contact 1425640",
         "location": "Manufacturer configurations and rating examples cited in the canonical table",
         "url": "https://www.phoenixcontact.com/us/products/1425640"
+      },
+      {
+        "document": "HARTING Circular coding overview",
+        "location": "A-, B- and Y-coding pole counts; Y-coding under IEC 61076-2-113",
+        "url": "https://www.harting.com/en-US/circular-coding"
       }
     ]
   },
@@ -111,5 +116,129 @@
         "lineStartsWith": "[^m26482cyc]:"
       }
     ]
+  },
+  "d38999ContactCurrent": {
+    "checked": "2026-12-18",
+    "quantity": "Published maximum current per contact, by construction",
+    "unit": "A",
+    "conditions": "Per-contact maximums under the manufacturer's stated basis. Not an allowance for a loaded insert; application derating data controls.",
+    "values": [
+      {
+        "size": "22D",
+        "crimp": 5,
+        "hermetic": 3
+      },
+      {
+        "size": "20",
+        "crimp": 7.5,
+        "hermetic": 5
+      },
+      {
+        "size": "16",
+        "crimp": 13,
+        "hermetic": 10
+      },
+      {
+        "size": "12",
+        "crimp": 23,
+        "hermetic": 17
+      },
+      {
+        "size": "10",
+        "crimp": 33,
+        "hermetic": 24
+      }
+    ],
+    "source": {
+      "document": "Glenair MIL-DTL-38999 Contact Performance Specifications",
+      "location": "Current rating and millivolt drop table",
+      "url": "https://www.glenair.com/mil-dtl-38999/pdf/contact-performance-spec.pdf"
+    },
+    "files": [
+      "docs/engineering/families/07-mil-dtl-38999.md",
+      "docs/appendix/quick-reference-tables.md"
+    ]
+  },
+  "d38999Arrangements": {
+    "checked": "2026-12-18",
+    "quantity": "Fewest and most contacts among standard signal and power insert arrangements, per shell size",
+    "unit": "contacts",
+    "conditions": "Standard arrangements only. Coax, twinax and hybrid arrangements fall outside the span.",
+    "values": [
+      {
+        "shell": "09",
+        "fewest": 3,
+        "fewestArrangement": "9-98",
+        "most": 6,
+        "mostArrangement": "9-35"
+      },
+      {
+        "shell": "11",
+        "fewest": 2,
+        "fewestArrangement": "11-2",
+        "most": 13,
+        "mostArrangement": "11-35"
+      },
+      {
+        "shell": "13",
+        "fewest": 4,
+        "fewestArrangement": "13-4",
+        "most": 22,
+        "mostArrangement": "13-35"
+      },
+      {
+        "shell": "15",
+        "fewest": 5,
+        "fewestArrangement": "15-5",
+        "most": 37,
+        "mostArrangement": "15-35"
+      },
+      {
+        "shell": "17",
+        "fewest": 6,
+        "fewestArrangement": "17-6",
+        "most": 55,
+        "mostArrangement": "17-35"
+      },
+      {
+        "shell": "19",
+        "fewest": 11,
+        "fewestArrangement": "19-11",
+        "most": 67,
+        "mostArrangement": "19-45"
+      },
+      {
+        "shell": "21",
+        "fewest": 11,
+        "fewestArrangement": "21-11",
+        "most": 79,
+        "mostArrangement": "21-35"
+      },
+      {
+        "shell": "23",
+        "fewest": 11,
+        "fewestArrangement": "23-99",
+        "most": 100,
+        "mostArrangement": "23-35"
+      },
+      {
+        "shell": "25",
+        "fewest": 19,
+        "fewestArrangement": "25-19",
+        "most": 128,
+        "mostArrangement": "25-35"
+      }
+    ],
+    "sources": [
+      {
+        "document": "Glenair MIL-STD-1560 standard contact arrangements (MIL-DTL-38999 Series III)",
+        "url": "https://cdn.glenair.com/supernine/reference/pdf/mil-std-1560-standard-contact-arrangements.pdf"
+      },
+      {
+        "document": "Glenair MIL-DTL-38999 Series I, II and III contact arrangements",
+        "url": "https://www.glenair.com/wire-and-cable/pdf/b/mil-dtl-38999-series-i-ii-and-iii-contact-arrangements.pdf"
+      }
+    ],
+    "file": "docs/engineering/families/07-mil-dtl-38999.md"
   }
 }

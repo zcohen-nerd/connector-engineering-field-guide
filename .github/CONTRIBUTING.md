@@ -53,6 +53,7 @@ Use **Node 22** (`.nvmrc`). Run `npm run <script>`:
 | `format` | Prettier write over the repo — the one-time baseline (see below). | — |
 | `lint` | ESLint (flat config, JS/JSX/MJS). `.ts`/`.tsx` are covered by `typecheck`. | `format-lint` |
 | `lint:md` / `lint:md:all` | markdownlint on changed Markdown / on everything. | `format-lint` / — |
+| `validate:claims` / `validate:readme` | `scripts/check-reviewed-claims.mjs` — repeated values agree with `maintenance/content/reviewed-claims.json`; `scripts/check-readme-links.mjs` — README site links name declared page slugs. Both run automatically before `build`. | `build` |
 | `validate-images` | `scripts/validate-images.mjs` — rejects image formats that hang the build's image-size parser; runs automatically before `build`. | `build` |
 | `validate` | `bump-version.mjs --check` (version-string consistency) **and** `scripts/validate-build.mjs` (canonical domain, sitemap host, robots, duplicate IDs, single `<h1>`, JSON-LD parses). Needs `npm run build` first. | `validators` |
 | `test:a11y` | Playwright + `@axe-core/playwright` — WCAG 2.1 A/AA smoke on `/`, a representative article, `/404.html`. | `a11y` |

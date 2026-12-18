@@ -9,6 +9,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Build checks
+
+- Replaced the total-JavaScript budget with a shared-code cap and a per-page chunk cap. The total grew with every page added, so it could not tell new content from code bloat.
+
 ### New topic pages and a closed example (2026-12-18)
 
 - Added five professional-track topic pages: [Corrosion, Shell Finish, and Dissimilar Metals](../engineering/topics/corrosion-and-plating.md), [Backshell Selection](../engineering/topics/backshell-selection.md), [Crimp Tooling for Machined Contacts](../engineering/topics/crimp-tooling.md), [Wire and Cable Selection](../engineering/topics/wire-and-cable.md), and [Underwater and Pressure-Rated Connectors](../engineering/topics/underwater-connectors.md).

@@ -1,9 +1,14 @@
 {
-  "_comment": "Budgets ~15% above the verified 2026-08 baseline; ratchet down after any bundle optimisation (see CONTRIBUTING.md).",
+  "_comment": "Budgets ~15% above the verified baseline; ratchet down after any bundle optimisation (see CONTRIBUTING.md). JS is split so that adding pages does not trip a budget: sharedJsRawKB caps everything that is not a compiled doc page (baseline 634.5 KB, 2026-12-18), and pageChunkRawKB caps each compiled doc page by doc id (largest ordinary page 78.3 KB, 2026-12-18). The two record pages that grow by design have their own caps.",
   "routes": ["/", "/07-mil-dtl-38999", "/404.html"],
   "initialJsGzipKB": 175,
   "initialCssGzipKB": 22,
-  "allJsRawKB": 2850,
+  "sharedJsRawKB": 730,
+  "pageChunkRawKB": {
+    "default": 90,
+    "appendix/source-notes": 130,
+    "project/changelog": 130
+  },
   "criticalHeadAssets": 6,
   "perRouteInlineMediaKB": {"default": 1200}
 }

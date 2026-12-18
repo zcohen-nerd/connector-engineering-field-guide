@@ -15,7 +15,7 @@
   </g>
   <text x="110" y="242" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b7e96">A</text>
   <text x="110" y="262" text-anchor="middle" font-size="13" fill="#3b4453">sensors, IO-Link, some CAN</text>
-  <text x="110" y="278" text-anchor="middle" font-size="13" fill="#3b4453">(3/4/5/8-pin; 4-pin shown)</text>
+  <text x="110" y="278" text-anchor="middle" font-size="13" fill="#3b4453">(3–12-pin common; 4 shown)</text>
 
   <!-- ============ B-coded (cx=290) ============ -->
   <g transform="translate(290,140)">
@@ -30,7 +30,7 @@
   </g>
   <text x="290" y="242" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b7e96">B</text>
   <text x="290" y="262" text-anchor="middle" font-size="13" fill="#3b4453">PROFIBUS and similar</text>
-  <text x="290" y="278" text-anchor="middle" font-size="13" fill="#3b4453">fieldbus (5-pin)</text>
+  <text x="290" y="278" text-anchor="middle" font-size="13" fill="#3b4453">fieldbus (4- or 5-pin)</text>
 
   <!-- ============ D-coded (cx=470) ============ -->
   <g transform="translate(470,140)">

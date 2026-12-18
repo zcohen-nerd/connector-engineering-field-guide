@@ -17,7 +17,7 @@ Drilling a hole in a sealed box is easy. Getting power or signals through that h
 
 ## Avoid this when
 
-- Pressure or sustained submersion exceeds the selected assembly's evidence — investigate a pressure-rated connector or penetrator with a documented depth, pressure differential, duration, medium, and mating state. Hermetic, potted, and elastomer-sealed subsea designs are different solutions; an IP label alone does not establish their pressure capability. [SubConn's pressure-rated elastomer-sealed products](https://www.macartney.com/connectivity/subconn/) illustrate why submersion does not universally require a hermetic construction.
+- Pressure or sustained submersion exceeds the selected assembly's evidence — investigate a pressure-rated connector or penetrator with a documented depth, pressure differential, duration, medium, and mating state. Hermetic, potted, and elastomer-sealed subsea designs are different solutions; an IP label alone does not establish their pressure capability. [SubConn's pressure-rated elastomer-sealed products](https://www.macartney.com/connectivity/subconn/) illustrate why submersion does not universally require a hermetic construction. See [Underwater and Pressure-Rated Connectors](../engineering/topics/underwater-connectors.md) for how to write that requirement.
 
 ## Families to start with
 

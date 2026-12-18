@@ -98,6 +98,11 @@ Breadboards, Arduino/Raspberry Pi/ESP32 wiring, 3D printers, LEDs, RC power, con
 - [MIL-DTL-38999 deep dive](families/07-mil-dtl-38999.md) and [MIL-DTL-26482 mini deep dive](families/mil-dtl-26482.md)
 - [M12 deep dive](families/08-m12.md), [DEUTSCH deep dive](families/deutsch.md), and [Micro-Fit 3.0 deep dive](families/micro-fit.md)
 - [Cable Shielding, Grounding, and Bonding](topics/shielding-and-grounding.md) — when to shield, which ends to bond, and connector continuity
+- [Backshell Selection](topics/backshell-selection.md) — function, angle, connector interface, and shield termination style
+- [Crimp Tooling for Machined Contacts](topics/crimp-tooling.md) — tool frame, positioner, selector setting, and gaging
+- [Wire and Cable Selection](topics/wire-and-cable.md) — conductor, insulation diameter, and cable fits against the connector
+- [Corrosion, Shell Finish, and Dissimilar Metals](topics/corrosion-and-plating.md) — finish classes, shell conductivity, and galvanic pairs
+- [Underwater and Pressure-Rated Connectors](topics/underwater-connectors.md) — what replaces an IP code below the waterline
 - [Low-Level Signals and Contact Design](topics/low-level-signal-contacts.md) — dry circuits, gold vs. tin, fretting
 - [Lifecycle and Procurement Integrity](topics/lifecycle-and-procurement.md) — PCN/EOL, obsolescence, counterfeit avoidance, alternates
 - [Practical checklist](guide/10-selection-checklist.md)

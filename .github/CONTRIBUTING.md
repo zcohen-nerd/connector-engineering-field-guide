@@ -59,7 +59,7 @@ Use **Node 22** (`.nvmrc`). Run `npm run <script>`:
 | `test:a11y` | Playwright + `@axe-core/playwright` — WCAG 2.1 A/AA smoke on `/`, a representative article, `/404.html`. | `a11y` |
 | `test:responsive` | Playwright — no horizontal overflow, landmarks inside the viewport, tap targets, full-page screenshots at 360/390/768/1024/1440/1920 px. | `responsive` |
 | `size` | `size-limit` — initial JS (gzip) <= 175 kB, initial CSS (gzip) <= 22 kB. Needs `npm run build`. | `bundle-budget` |
-| `bundle-report` | `scripts/bundle-report.mjs` — payload sizes, route-chunk count, per-route LCP candidate + inline-media weight; enforces `config/quality/perf-budgets.json`. | `bundle-budget` |
+| `bundle-report` | `scripts/bundle-report.mjs` — payload sizes, shared code versus page-content chunks, per-route LCP candidate + inline-media weight; enforces `config/quality/perf-budgets.json`. JS is capped as shared code plus a per-page chunk limit, so adding a page of ordinary size does not trip a budget. | `bundle-budget` |
 | `links:external` | linkinator over the served build — outbound URLs, retries, skip list for login-gated / bot-walled hosts (`config/quality/linkinator.json`). | `links-external.yml` (weekly, non-blocking) |
 | `verify` | `format:check && typecheck && lint && lint:md && validate`. | — |
 

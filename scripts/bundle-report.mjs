@@ -4,10 +4,16 @@
  * set of hard budgets from `config/quality/perf-budgets.json`.
  *
  * `size-limit` (see .size-limit.json) is the primary JS/CSS gate; this script
- * adds the numbers size-limit does not surface — raw+gzip side by side, route
- * chunk count, the per-route LCP-candidate image, the count of render-blocking
- * assets in <head>, and inline page-media weight (generalises the Portfolio
- * repo's existing 1200 KB image budget to every configured route).
+ * adds the numbers size-limit does not surface — raw+gzip side by side, shared
+ * code versus page-content chunks, the per-route LCP-candidate image, the count
+ * of render-blocking assets in <head>, and inline page-media weight (generalises
+ * the Portfolio repo's existing 1200 KB image budget to every configured route).
+ *
+ * JS is budgeted in two parts, because the total grows with every page added:
+ *   - shared code (everything that is not a compiled doc page) has one cap, so
+ *     framework, theme, and dependency growth is caught;
+ *   - each compiled doc page has a per-chunk cap, so one bloated page is caught.
+ * Adding a page of ordinary size therefore does not trip a budget.
  *
  *   node scripts/bundle-report.mjs        # report + enforce config/quality/perf-budgets.json
  *   node scripts/bundle-report.mjs --report-only
@@ -59,6 +65,28 @@ const initialCss = glob1('assets/css', /^styles\.[\w]+\.css$/);
 const allJs = glob1('assets/js', /\.js$/);
 const allCss = glob1('assets/css', /\.css$/);
 
+// A compiled doc page is the chunk whose module exports `frontMatter`. The doc's
+// own metadata is inlined as JSON.parse('{"id":"<doc id>",…}'), which labels it.
+// If the bundler ever changes either shape, no page chunks are found and the
+// check below fails loudly instead of silently counting pages as shared code.
+const PAGE_EXPORT_RE = /frontMatter:\s*(?:\(\)\s*=>|function)/;
+const PAGE_ID_RE = /JSON\.parse\('\{"id":"([^"]+)"/;
+const pageChunks = [];
+const sharedJs = [];
+for (const file of allJs) {
+  const source = readFileSync(file, 'utf8');
+  if (PAGE_EXPORT_RE.test(source)) {
+    pageChunks.push({
+      id: source.match(PAGE_ID_RE)?.[1] ?? null,
+      bytes: statSync(file).size,
+      rawKB: KB(statSync(file).size),
+    });
+  } else {
+    sharedJs.push(file);
+  }
+}
+pageChunks.sort((a, b) => b.rawKB - a.rawKB);
+
 const bundle = {
   initialJs: {raw: KB(sizeOf(initialJs)), gzip: KB(gzipOf(initialJs))},
   initialCss: {raw: KB(sizeOf(initialCss)), gzip: KB(gzipOf(initialCss))},
@@ -66,6 +94,16 @@ const bundle = {
     count: allJs.length,
     rawKB: KB(sizeOf(allJs)),
     gzipKB: KB(gzipOf(allJs)),
+  },
+  sharedJs: {
+    count: sharedJs.length,
+    rawKB: KB(sizeOf(sharedJs)),
+    gzipKB: KB(gzipOf(sharedJs)),
+  },
+  pageChunks: {
+    count: pageChunks.length,
+    rawKB: KB(pageChunks.reduce((sum, chunk) => sum + chunk.bytes, 0)),
+    largest: pageChunks.slice(0, 5).map(({id, rawKB}) => ({id, rawKB})),
   },
   cssTotal: {count: allCss.length, rawKB: KB(sizeOf(allCss))},
 };
@@ -156,7 +194,24 @@ const lim = (name, actual, limit) => {
 };
 lim('initial JS gzip KB', bundle.initialJs.gzip, budgets.initialJsGzipKB);
 lim('initial CSS gzip KB', bundle.initialCss.gzip, budgets.initialCssGzipKB);
-lim('all JS raw KB', bundle.routeChunks.rawKB, budgets.allJsRawKB);
+lim('shared JS raw KB', bundle.sharedJs.rawKB, budgets.sharedJsRawKB);
+if (budgets.pageChunkRawKB) {
+  if (pageChunks.length === 0)
+    breaches.push(
+      'page chunks: none identified — update the detection in bundle-report.mjs',
+    );
+  for (const chunk of pageChunks) {
+    if (!chunk.id) {
+      breaches.push(`page chunk (${chunk.rawKB} KB): doc id not identified`);
+      continue;
+    }
+    lim(
+      `page chunk raw KB @ ${chunk.id}`,
+      chunk.rawKB,
+      budgets.pageChunkRawKB[chunk.id] ?? budgets.pageChunkRawKB.default,
+    );
+  }
+}
 for (const pr of perRoute) {
   if (pr.error) continue;
   const cap =
@@ -189,6 +244,16 @@ const md = [
   `| initial JS (main + runtime) | ${bundle.initialJs.raw} | ${bundle.initialJs.gzip} |`,
   `| initial CSS | ${bundle.initialCss.raw} | ${bundle.initialCss.gzip} |`,
   `| all JS chunks (${bundle.routeChunks.count}) | ${bundle.routeChunks.rawKB} | ${bundle.routeChunks.gzipKB} |`,
+  `| shared JS, not page content (${bundle.sharedJs.count}) | ${bundle.sharedJs.rawKB} | ${bundle.sharedJs.gzipKB} |`,
+  `| page-content chunks (${bundle.pageChunks.count}) | ${bundle.pageChunks.rawKB} | — |`,
+  '',
+  '## Largest page chunks',
+  '',
+  '| doc id | raw KB |',
+  '| --- | ---: |',
+  ...bundle.pageChunks.largest.map(
+    (chunk) => `| ${chunk.id ?? 'unidentified'} | ${chunk.rawKB} |`,
+  ),
   '',
   '## Per route',
   '',

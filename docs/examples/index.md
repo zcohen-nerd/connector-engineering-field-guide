@@ -8,7 +8,7 @@ sidebar_label: Overview
 
 # Examples
 
-[Build the JST XH bench pigtail](jst-xh-bench-pigtail.md) for a two-position assembly with exact parts, a wiring drawing, tooling, and an acceptance record.
+[Build the JST XH bench pigtail](jst-xh-bench-pigtail.md) for a two-position assembly with exact parts, a wiring drawing, tooling, and an acceptance record. For a professional-track equivalent, [build the sealed DEUTSCH DT four-way disconnect](deutsch-dt-sealed-pigtail.md): exact housings, contacts, wedgelocks, and sealing plugs, with the wire-to-seal check that sets the part numbers.
 
 These examples show the reasoning and paperwork, not magic numbers you can copy into your own design. Project-specific values stay `TBD` or are clearly marked as placeholders on purpose. The [Rugged Control Box](rugged-control-box.md) works through a whole external connector set, the [Connector Selection Packet](connector-selection-packet.md) demonstrates a field-robot documentation structure with open release decisions, and the [M12 Sensor Interface](m12-sensor-interface.md) applies the sensor and Ethernet paths to one machine cell.
 

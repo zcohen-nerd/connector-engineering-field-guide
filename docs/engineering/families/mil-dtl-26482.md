@@ -27,6 +27,21 @@ A **bayonet-coupling rugged circular** connector family. The coupling is a fast 
 
 *ID marks: three bayonet studs at 120°, a ~third-turn twist, and a click when fully coupled.*
 
+### Decoding an MS part number
+
+Series 2 parts carry `MS347x` numbers. Example: **`MS3476L14-19PW`**, read field by field from the same catalog:[^m26482pn]
+
+| Field | Value | Meaning |
+|---|---|---|
+| Basic part number | `MS3476` | Straight plug. The last two digits are the shell type: `70` narrow-flange receptacle, `71` cable-connecting receptacle, `72` wide-flange receptacle, `74` jam-nut receptacle, `75` RFI grounding plug, `76` straight plug |
+| Class | `L` | Aluminum shell, electroless nickel. `A` is black-anodized aluminum; `W` is olive-drab cadmium over electroless nickel. Other class letters in a vendor catalog may be commercial options outside the QPL |
+| Shell size | `14` | Even sizes 8 through 24 |
+| Insert arrangement | `19` | Read with the shell size: **14-19**. Pull the arrangement drawing for contact count and sizes |
+| Contact style | `P` | `P` pin, `S` socket. `A` and `B` mark pin and socket connectors supplied without contacts, for non-standard contacts |
+| Polarization | `W` | Alternate insert position `W`, `X`, `Y`, or `Z`; availability depends on the arrangement. The normal position is not marked in an MS part number |
+
+As with [38999](07-mil-dtl-38999.md#78-decoding-a-part-number-worked-example), the shell size and arrangement number only mean something together, and a vendor's own part-number prefix follows the vendor's schema, not this one.
+
 ## 2. When to consider it
 
 - **Rugged but not extreme** environments where a fast bayonet is welcome and the available contact arrangements fit.
@@ -93,5 +108,7 @@ The values here are **family-level orientation**, not ratings for any exact part
 ## Sources
 
 [^m26482]: Aero-Electric, *MIL-DTL-26482 Series 2* catalog, printed p. 127 — 250 mating cycles minimum for MS3475 RFI plugs and 500 minimum for MS3476 standard plugs. Suggested sea-level AC rms operating voltage is 600 V (service rating I) or 1,000 V (service rating II). DC guidance and dielectric test voltages have separate columns. <https://www.aero-electric.com/PDF/MIL-DTL-26482%20Series%202.pdf#page=2>
+
+[^m26482pn]: Aero-Electric, *MIL-DTL-26482 Series 2* catalog, printed p. 128, part-number breakdown — shell types 70/71/72/74/75/76, class letters, shell sizes 08–24, contact styles P/S/A/B, and alternate insert positions W/X/Y/Z with the normal position unmarked on MS-series parts. The catalog marks its stainless, black-nickel, and black zinc-nickel classes as Aero part numbers that are not on the QPL. Checked 2026-12-18. <https://www.aero-electric.com/PDF/MIL-DTL-26482%20Series%202.pdf>
 
 [^m26482series]: Amphenol Aerospace, *Connector Reference Guide, Volume 1*, describes Series 2 mating compatibility with PT/Series 1 interfaces while distinguishing construction. This does not authorize arbitrary contact, accessory, or tooling substitution; exact product drawings and application specifications govern. <https://www.amphenol-aerospace.com/blog/amphenol-connector-reference-guide-volume-1>

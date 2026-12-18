@@ -24,21 +24,23 @@ IP codes are commonly referenced from IEC 60529.[^iec60529] Distinguish IEC 6052
 | IP54 | Dust-protected; limited ingress permitted | Splash from any direction | Sheltered outdoor equipment |
 | IP65 | Dust-tight | Low-pressure jets, any direction | Outdoor enclosures, wash-down areas |
 | IP67 | Dust-tight | ~1 m immersion, ~30 min (per standard test) | Many industrial field connectors |
-| IP68 | Dust-tight | Manufacturer-stated depth/duration | Subsea, submerged sensors |
+| IP68 | Dust-tight | Continuous immersion at the manufacturer-stated depth/duration | Submerged sensors and wet locations within the stated depth; not a pressure or subsea rating — see the [sealed feedthrough path](../decision-paths/sealed-enclosure-feedthrough.md) |
 | IP69 (IEC 60529) | Dust-tight: first digit 6 | High-pressure/high-temperature water-jet test: second digit 9 | Washdown where the exact IEC rating is specified |
 | IPX9 (IEC 60529) | Not specified by X | Water-jet protection 9; X makes no dust claim | Verify solid-ingress protection separately |
 | IP6K9K (ISO 20653) | Dust-tight class 6K | High-pressure/high-temperature jet class 9K | Road-vehicle applications; record the exact code and standard |
 
 ## A2. 38999 contact sizes — construction and conditions first
 
-| Contact size | Typical investigation |
-|---|---|
-| 22D / 20 | Signal and light-power circuits; verify exact contact limits |
-| 16 / 12 | Larger power paths; check loaded-contact and temperature conditions |
-| 8 and larger | Power or special coax/twinax contacts, depending on the insert |
-| 23 (HD) | High-density variants; use the exact contact specification |
+| Contact size | Crimp contact, max current | Hermetic contact, max current | Crimp wire range |
+|---|---|---|---|
+| 22D | 5 A | 3 A | 28–22 AWG |
+| 20 | 7.5 A | 5 A | 24–20 AWG |
+| 16 | 13 A | 10 A | 20–16 AWG |
+| 12 | 23 A | 17 A | 14–12 AWG |
+| 10 | 33 A | 24 A | Per contact drawing |
+| 8 | Per contact type | Per contact type | Per contact drawing |
 
-*Glenair's size-16 entries distinguish 13 A crimp and 10 A hermetic current ratings; its H/N/Y resistance table concerns hermetic contacts. Do not reinterpret that difference as a universal test-current/free-air-rating rule. Test wire size is not a termination wire range. Use the exact contact's drawing and application derating data. Full context in [38999 §7.5](../engineering/families/07-mil-dtl-38999.md#75-contact-sizes-and-current).*[^glenaircontacts]
+*Current figures are Glenair's published per-contact maximums, which separate crimp and hermetic construction; its H/N/Y resistance table concerns hermetic contacts.[^glenaircontacts] Wire ranges are from the Amphenol Series III catalog's wire table.[^amphenolwire] Do not reinterpret the crimp/hermetic difference as a universal test-current/free-air-rating rule, and do not treat a per-contact maximum as an allowance for a loaded insert. Size 8 carries power, coax, twinax, or quadrax contacts depending on the insert. Size 23 belongs to a vendor's proprietary high-density patterns, not to this set. Use the exact contact's drawing and application derating data. Full context in [38999 §7.5](../engineering/families/07-mil-dtl-38999.md#75-contact-sizes-and-current).*
 
 ## A3. Family selection quick guide
 
@@ -88,13 +90,15 @@ When this guide conflicts with a manufacturer datasheet, applicable standard, cu
 
 [^m26482cyc]: Aero-Electric, *MIL-DTL-26482 Series 2* catalog, printed p. 127 — 250 mating cycles minimum for MS3475 RFI plugs and 500 minimum for MS3476 standard plugs. Suggested sea-level AC rms operating voltage is 600 V (service rating I) or 1,000 V (service rating II). DC guidance and dielectric test voltages have separate columns. <https://www.aero-electric.com/PDF/MIL-DTL-26482%20Series%202.pdf#page=2>
 
-[^glenaircontacts]: Glenair, *MIL-DTL-38999 Contact Performance Specifications* — the current-rating table distinguishes crimp and hermetic construction (size 16: 13 A and 10 A respectively); the separate contact-resistance table is labeled H/N/Y. These tables do not establish an application's ampacity, and the test wire sizes are not crimp-barrel wire ranges. <https://www.glenair.com/mil-dtl-38999/pdf/contact-performance-spec.pdf>
+[^glenaircontacts]: Glenair, *MIL-DTL-38999 Contact Performance Specifications* — the current-rating table distinguishes crimp and hermetic construction: 22D 5 A / 3 A, 20 7.5 A / 5 A, 16 13 A / 10 A, 12 23 A / 17 A, 10 33 A / 24 A (crimp / hermetic). The separate contact-resistance table is labeled H/N/Y. These tables do not establish an application's ampacity, and the test wire sizes are not crimp-barrel wire ranges. Checked 2026-12-18. <https://www.glenair.com/mil-dtl-38999/pdf/contact-performance-spec.pdf>
+
+[^amphenolwire]: Amphenol (Interconnect India), *MIL-DTL-38999 Series III* catalog (AC38907, Rev 03/17), wire table — crimp wire ranges 28–22 AWG (22D), 24–20 AWG (20), 20–16 AWG (16), 14–12 AWG (12). Checked 2026-12-18. <https://amphenol-in.com/wp-content/uploads/2024/12/MIL-38999-Sr-III-AC38907-0317.pdf>
 
 [^radsok]: Amphenol Aerospace, *High-Power 38999 / RADSOK* — RADSOK high-current contacts are rated roughly 70–250 A per contact (≈240–1000 A per connector) and are used to add dedicated power paths on the MIL-DTL-38999 platform. Contact size alone does not set safe current; use the manufacturer derating data, and do not parallel contacts unless the manufacturer/application supports it and the design is reviewed. <https://www.amphenol-aerospace.com/products/high-power-38999>
 
-[^iec60529]: IEC 60529, *Degrees of protection provided by enclosures (IP Code)* — the international IP-rating standard: second numeral 7 = temporary immersion (tested at 1 m for 30 min), 8 = continuous immersion to a manufacturer-stated depth/duration. An IPx9 close-range high-pressure/high-temperature water-jet test was added in the 2013 edition. <https://webstore.iec.ch/en/publication/2452>
+[^iec60529]: IEC 60529, *Degrees of protection provided by enclosures (IP Code)* — the international IP-rating standard: second numeral 7 = temporary immersion (tested at 1 m for 30 min), 8 = continuous immersion to a manufacturer-stated depth/duration. An IPx9 close-range high-pressure/high-temperature water-jet test was added by Amendment 2 (2013), sold consolidated as Edition 2.2. <https://webstore.iec.ch/en/publication/2452>
 
-[^iso20653]: ISO 20653:2013, *Road vehicles — Degrees of protection (IP code)* — a cited edition of the vehicle IP standard with K-coded designations; record the actual standard, edition, code, and test configuration stated for the selected product. The manufacturer may use “IP69K” shorthand; do not silently equate it with IEC IPX9 or infer dust protection from X. <https://www.iso.org/standard/58048.html>
+[^iso20653]: ISO 20653:2023 (Edition 3, August 2023), *Road vehicles — Degrees of protection (IP code) — Protection of electrical equipment against foreign objects, water and access* — the current edition of the vehicle IP standard with K-coded designations; it cancels and replaces ISO 20653:2013, which many datasheets still cite. Record the actual standard, edition, code, and test configuration stated for the selected product. The manufacturer may use “IP69K” shorthand; do not silently equate it with IEC IPX9 or infer dust protection from X. Checked 2026-12-18 at listing level. <https://www.iso.org/standard/76116.html>
 
 [^microfitcyc]: Molex, *Micro-Fit 3.0 Connector System Product Family* — durability typically 30 cycles (up to ~250 with factory-lubricated RMF terminals). <https://www.content.molex.com/dxdam/literature/987650-5984.pdf>
 

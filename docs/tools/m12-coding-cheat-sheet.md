@@ -16,14 +16,15 @@ The keyway and insert geometry keep different codings from mating. Exact geometr
 
 | Code | Pins | Primary use | Practical note |
 |---|---|---|---|
-| A | 3/4/5/8 | DC sensors, actuators, I/O, IO-Link, some CAN | 4-pin A-coded is extremely common for basic industrial sensors. For IO-Link, verify the electrical port class and wiring as well as A coding. Class B requires five wires.[^iolink] |
-| B | 5 | PROFIBUS and similar fieldbus | Less common in new systems; keyed differently from A |
+| A | 3/4/5/8/12 common; 2 to 17 available | DC sensors, actuators, I/O, IO-Link, some CAN | 4-pin A-coded is extremely common for basic industrial sensors. Higher counts are usually signal-only at reduced voltage and current.[^iec101] For IO-Link, verify the electrical port class and wiring as well as A coding. Class B requires five wires.[^iolink] |
+| B | 4 or 5 | PROFIBUS and similar fieldbus | Less common in new systems; keyed differently from A. Two-position variants also exist.[^m12coding] |
 | D | 4 | 10/100BASE-TX industrial Ethernet | 4-pin; commonly used for 10/100 Mbps; not rated for GbE/10G |
 | X | 8 | Gigabit / 10G-class industrial Ethernet | 8-pin, shielded; used for GbE/10G applications |
 | L | 4 or 4+FE | Higher-current DC power (e.g. PROFINET power) | Four power contacts. Verify whether the assembly includes functional earth (FE). Binder 4+FE examples are 12 A/16 A at 63 V DC. Phoenix Contact 1425640 is a four-position example.[^m12lt][^m12l4] |
 | T | 4 | DC power (dedicated) | 4 contacts per DIN EN 61076-2-111[^m12lt]; vendor example rating 12 A at 63 V DC — verify exact rating by catalog |
 | S | 2+PE or 3+PE | AC power | Binder examples use two or three power contacts plus protective earth (PE). Verify the exact assembly, rating and pin assignments.[^m12s] |
 | K | 4+PE | AC power | 4 power contacts + PE (protective earth); the 630 V AC class is an example configuration per IEC 61076-2-111[^m12k], not a universal M12 rating — verify exact current, voltage, and pinout by standard edition and catalog/application |
+| Y | 8 (4 power + 4 data) | Hybrid power and 100 Mbit/s data in one connector | Covered by IEC 61076-2-113. HARTING's example is 6 A / 50 V on the power contacts with Cat 5 data contacts. Less common; verify that both devices support it.[^m12coding] |
 
 ![Schematic face views of M12 A, B, D, and X codings](/img/diagrams/m12-coding-faces.svg)
 
@@ -34,6 +35,7 @@ The keyway and insert geometry keep different codings from mating. Exact geometr
 - **IEC 61076-2-101** — many common A/B/D signal/data codings.[^iec101]
 - **IEC 61076-2-109** — X- (and H-) coded high-speed data.[^iec109]
 - **IEC 61076-2-111** — power codings such as S/T/K/L.[^iec111]
+- **IEC 61076-2-113** — the Y-coded hybrid power-and-data interface.[^m12coding]
 
 ## The two mix-ups this sheet exists to prevent
 
@@ -64,6 +66,8 @@ This is a working reference, not a standard. The datasheet, applicable standard,
 [^iec109]: IEC 61076-2-109, *… Part 2-109: Circular connectors — Detail specification for connectors with M12 × 1 screw-locking, for data transmission frequencies up to 500 MHz* — covers the X- and H-coded variants; X-coding supports Cat 6A / up to 10 Gbit/s at IP65/IP67. <https://webstore.iec.ch/en/publication/4425>
 
 [^iec111]: IEC 61076-2-111:2025, *Connectors for electrical and electronic equipment — Product requirements — Part 2-111: Circular connectors — Detail specification for power connectors with M12 screw-locking* — per the current edition's abstract: 4- to 6-way connectors "with current ratings 8, 12 or 16 A per contact and voltage ratings of 50 V AC / 60 V or 630 V according to their coding." Treat these as edition- and configuration-specific scope figures, not universal M12 power ratings. <https://webstore.iec.ch/en/publication/89862>
+
+[^m12coding]: HARTING, *Circular coding* overview — B-coding in 2, 4 and 5 poles for PROFIBUS; A-coding from 3 to 12 poles; Y-coding as a hybrid mating face under IEC 61076-2-113 with eight poles (four power contacts at 6 A / 50 V and four Cat 5 data contacts). Manufacturer overview, checked 2026-12-18; the standard and the exact part's datasheet govern. <https://www.harting.com/en-US/circular-coding>
 
 [^m12k]: binder, *M12 K-coded* product family — "K-coded connectors with screw locking according to DIN EN 61076-2-111 are designed for AC applications and have 4+PE contacts" (630 V class; vendor current ratings vary, e.g. 12 A — verify the datasheet). <https://www.binder-usa.com/us-en/products/automation-technology-voltage-and-power-supply/m12-k>
 

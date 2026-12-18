@@ -60,11 +60,26 @@ If the frequency, power, or environment is high enough to be risky — precision
 ## Specs to check
 
 - **Impedance** — 50 Ω or 75 Ω — matched across connector, cable, and terminations. **50 Ω** dominates RF/microwave/GPS/comms; **75 Ω** dominates video/broadcast. Do not mix visually similar variants.
-- **Frequency** of the exact connector *and cable together* — a family name is not a frequency rating.
+- **Frequency** of the exact connector *and cable together* — a family name is not a frequency rating. The [family ceilings table](#typical-family-frequency-ceilings) below is for screening only.
 - **Power handling** for transmit paths (part-specific).
 - **Cable compatibility** — the exact coax the connector is designed to terminate (e.g. RG316, RG174, LMR-class), and the correct crimp/clamp.
 - **Mating torque** where the connector specifies one (common on threaded RF interfaces) — use a torque wrench.
 - **Environment** — weatherproofing, sealing, and caps for outdoor/panel use.
+
+## Typical family frequency ceilings
+
+Use this to rule families out, not in. Each figure is one manufacturer's published ceiling for its standard product line; the exact connector, the cable it terminates, and the launch decide what a real assembly does.[^rffreq]
+
+| Family | Published ceiling (standard line) | Extended-range parts |
+|---|---|---|
+| BNC | ~4 GHz | — |
+| TNC | ~11 GHz | — |
+| N-type | ~11 GHz | to 18 GHz |
+| SMA | ~18 GHz | to 26.5 GHz |
+| MCX / MMCX | ~6 GHz | — |
+| SMP | ~40 GHz | — |
+
+Three cautions. A cable assembly is usually limited by the cable and termination before the connector interface. Published ceilings for the same family differ between manufacturers and product grades, so a number from one catalog does not transfer to another vendor's part. And performance near the ceiling (return loss, insertion loss) degrades well before the stated limit — size against the requirement at your operating frequency, not against the headline.
 
 ## Minimum RF connector decision fields
 
@@ -111,7 +126,7 @@ See [What People Forget](../engineering/guide/what-people-forget.md).
 - **Mixing 50 Ω and 75 Ω** BNCs (or SMA/RP-SMA) because they look alike.
 - **Skipping the torque wrench** on threaded RF connectors — over- or under-torque both degrade the match and can damage the interface.
 - **Long shield pigtails** at the panel transition — inductive, and they radiate. Keep the shield/ground path short and circumferential; see [EMI, shielding, and bonding (§5.7)](../engineering/guide/05-connector-anatomy.md#57-emi-shielding-and-bonding).
-- **Assuming a family frequency ceiling.** As a rough ordering, SMA-class connectors are generally used at higher frequencies than N/TNC/BNC families — but the exact ceiling is part- and cable-specific, so read the datasheet.
+- **Assuming a family frequency ceiling.** As a rough ordering, SMA-class connectors are generally used at higher frequencies than N/TNC/BNC families — but the exact ceiling is part- and cable-specific, so read the datasheet. The [table above](#typical-family-frequency-ceilings) screens families; it does not rate a part.
 
 ## Questions to ask a vendor/FAE
 
@@ -128,3 +143,7 @@ See [What People Forget](../engineering/guide/what-people-forget.md).
 - A [cable drawing](../tools/cable-drawing-template.md) note for the coax, its termination, and the panel transition.
 
 Related: [RF connectors — a brief orientation (§2)](../engineering/guide/02-major-connector-categories.md#rf-connectors--a-brief-orientation) · [EMI, shielding, and bonding (§5.7)](../engineering/guide/05-connector-anatomy.md#57-emi-shielding-and-bonding) · [Coax/twinax in a 38999 (§7.6)](../engineering/families/07-mil-dtl-38999.md#76-coax-twinax-and-quadrax-in-a-38999) · [Defense / rugged external I/O](defense-rugged-external-io.md) · [Practical Checklist](../engineering/guide/10-selection-checklist.md).
+
+## Sources
+
+[^rffreq]: Amphenol RF published family figures, checked 2026-12-18 — FAQ, *What is the frequency range of your products?*: BNC typically to 4 GHz; SMA widely used to 18 GHz, with extended versions to 26.5 GHz <https://www.amphenolrf.com/en-us/resources/faq/what-is-the-frequency-range-of-your-products/>. Product news, *Extended frequency range increases N type connector performance* (29 July 2020): traditional N-type to 11 GHz, extended-range parts to 18 GHz <https://www.amphenolrf.com/en-us/resources/articles/extended-frequency-range-increases-n-type-connector-performance/>. Series overview table: TNC 11 GHz <https://www.amphenolrf.com/en-us/assets/file/4072582220>. *Smart Cities Solution Guide* (January 2019; manufacturer-authored, distributor-hosted copy): MCX 6 GHz, MMCX 6 GHz, SMP 40 GHz <https://www.mouser.lt/pdfDocs/amphenolrfsmartcitiessolutionguide-jan2019.pdf>. One manufacturer's standard lines only; other vendors and grades publish different ceilings.

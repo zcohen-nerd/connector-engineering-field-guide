@@ -15,13 +15,13 @@ const line = (path, startsWith) => {
 const codingRows = (path) =>
   read(path)
     .split('\n')
-    .filter((value) => /^\| [ABDXLTSK] \|/.test(value));
+    .filter((value) => /^\| [ABDXLTSKY] \|/.test(value));
 const {canonical, copies} = claims.m12Codings;
 const rows = codingRows(canonical);
 assert.equal(
   rows.length,
-  8,
-  `${canonical}: expected all eight reviewed coding rows`,
+  9,
+  `${canonical}: expected all nine reviewed coding rows`,
 );
 for (const path of copies) {
   assert.deepEqual(
@@ -82,6 +82,29 @@ for (const {file, lineStartsWith} of occurrences) {
     );
   }
 }
+
+// 38999 contact current: each reviewed size row must open with the source values.
+const contactCurrent = claims.d38999ContactCurrent;
+for (const file of contactCurrent.files) {
+  for (const {size, crimp, hermetic} of contactCurrent.values) {
+    line(file, `| ${size} | ${crimp} A | ${hermetic} A |`);
+  }
+}
+
+// 38999 shell table: each row must carry the source's fewest and most contacts.
+const arrangements = claims.d38999Arrangements;
+for (const row of arrangements.values) {
+  const passage = line(arrangements.file, `| ${row.shell} | ~`);
+  for (const [count, arrangement] of [
+    [row.fewest, row.fewestArrangement],
+    [row.most, row.mostArrangement],
+  ]) {
+    assert.ok(
+      passage.includes(`${count} (${arrangement})`),
+      `${arrangements.file}: shell ${row.shell} should list ${count} (${arrangement})`,
+    );
+  }
+}
 console.log(
-  'Reviewed claims agree across the M12 tables, Micro-D voltage references and MIL-DTL-26482 durability references.',
+  'Reviewed claims agree across the M12 tables, Micro-D voltage references, MIL-DTL-26482 durability references and the 38999 contact and arrangement tables.',
 );

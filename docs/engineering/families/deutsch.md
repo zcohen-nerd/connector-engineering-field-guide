@@ -140,7 +140,7 @@ DEUTSCH wire-to-wire part numbers are readable once you know the pattern. Exampl
 | 06 | `06` | Shell half: **DT06 = plug** (takes **socket** contacts); **DT04 = receptacle** (takes **pin** contacts) |
 | 3 | `3` | Cavity count |
 | S | `S` | Contact gender the housing accepts — S = sockets, P = pins |
-| — | `W3S` | Matching wedgelock: W + cavity count + half (S = plug side, P = receptacle side) |
+| — | `W3S` | Matching wedgelock: W + cavity count + half (S = plug side, P = receptacle side). DTM wedgelocks use a `WM-` prefix and DTP a `WP-` prefix (for example `WM-2S`, `WP-2S`) — a DT wedge is not the part for a DTM or DTP housing.[^wedgepn] |
 
 Trailing codes (`-E008`, `-P006`, `-CE05`-style suffixes) are **housing modifications**: color, enhanced seal retention, shroud and boot-adapter options, molded-in termination resistors, keying variants. They change the part meaningfully — decode them against TE literature, never by pattern-matching a lookalike listing.[^dtds]
 
@@ -196,6 +196,8 @@ Every figure on this page is a family-level orientation value quoted from public
 [^autosport]: TE Connectivity, *DEUTSCH Autosport Interconnection Solutions* catalog — AS series in four shell styles and five keyway orientations with arrangements up to 128 ways; variants include ASL (MicroLITE), ASDD (double density), ASX (Micro XtraLITE — #2 shell, size 24 contacts, ~3 A, 24–30 AWG), and ASHD (heavy duty, battery/starter/ERS applications). <https://cdn.wirecare.com/assets/pdfs/pages/customer-service/catalog-deutsch-autosport.pdf>
 
 [^atseries]: Amphenol Sine Systems AT / ATM / ATP / AHD series — marketed as intermateable, interchangeable equivalents of DEUTSCH DT / DTM / DTP / HD respectively; verify contact, seal, and tooling compatibility for any mixed-vendor interface against both manufacturers' documentation. <https://www.amphenol-sine.com/atm-series>, <https://www.chiefenterprises.com/chief-blog/are-amp-and-deutsch-connectors-interchangeable/>
+
+[^wedgepn]: Wedgelock part-number prefixes by series, from distributor listings of TE Connectivity DEUTSCH parts (part-number identification only, not design authority): `W2S` listed for the DT series 2-way plug, `WM-2S` for the DTM series plug, `WP-2S` for the DTP series plug. Confirm the wedgelock for the exact housing in TE's current literature. Checked 2026-12-18. <https://uk.rs-online.com/web/p/automotive-connector-accessories/1878698>, <https://uk.rs-online.com/web/p/automotive-connector-accessories/7242311>, <https://uk.rs-online.com/web/p/automotive-connector-accessories/0304910>
 
 [^dtservice]: TE/DEUTSCH, *Industrial Product Catalog*, DT/DTM/DTP assembly and removal instructions, printed pp. 10–11 (manufacturer-authored, distributor-hosted copy). Remove the mating-face wedge, release the locking finger, then withdraw the contact rearward. <https://asset.conrad.com/media10/add/160267/c1/-/en/000737864IN01/information-737864-te-connectivity-1011-026-0205-rundstecker-halteclip-serie-rundsteckverbinder-dt-1-st.pdf>
 

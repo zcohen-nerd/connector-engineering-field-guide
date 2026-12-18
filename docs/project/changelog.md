@@ -9,6 +9,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Audit corrections (2026-12-18)
+
+- Corrected the 38999 shell-size table: contact spans now come from standard insert arrangements, and plug diameters for shells 17–25 match the cited catalog.
+- Restored 38999 per-contact current and crimp wire ranges with crimp and hermetic construction in separate columns. Removed size 23 as a standard contact size, added size 10, and added an example finish-class table.
+- Corrected the IP68 row (not a subsea or pressure rating), moved the ISO 20653 citation to the current 2023 edition, and fixed the IEC 60529 amendment wording.
+- Corrected M12 A- and B-coded pole counts in the deep dive, cheat sheet and coding diagram. Added Y-coding, IEC 61076-2-113 and an NMEA 2000 identification note.
+- Added a MIL-DTL-26482 part-number decode, DTM/DTP wedgelock prefixes, and a screening table of RF family frequency ceilings.
+- Fixed the README link to the intern playbook. Added a build check for README site links and extended the reviewed-claims check to the 38999 contact and arrangement tables.
+- Recorded sources and limits in [Source Notes](../appendix/source-notes.md#content-corrections-2026-12-18). Added the author name to the citation file.
+
 ### Field reference
 
 - Added task links and local part-number search across both guides.

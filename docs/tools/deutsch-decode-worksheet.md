@@ -27,7 +27,7 @@ Example column decoded per the TE literature cited on the [deep dive](../enginee
 | Cavity count | `3` | Three cavities | | |
 | Contact gender accepted | `S` | S = sockets, P = pins | | |
 | Modification suffix | *(none)* | Housing variant codes (e.g. `-E008`, `-P006`, `-CE05`-style) — color, seal, shroud, resistor, keying; decode per TE literature | | |
-| Wedgelock | `W3S` | W + cavity count + half (S = plug side, P = receptacle side) — a separate line item | | |
+| Wedgelock | `W3S` | W + cavity count + half (S = plug side, P = receptacle side) — a separate line item. DTM uses a `WM-` prefix and DTP a `WP-` prefix (`WM-2S`, `WP-2S`).[^wedgepn] | | |
 
 **The heavy circulars follow their own prefix logic:** **HD34** = HD30-series receptacle, **HD36** = HD30-series plug; **HDP24 / HDP26** = the HDP20-series equivalents; then shell size and insert arrangement (an 18-shell 14-cavity arrangement reads `18-14`).[^hd30]
 
@@ -64,5 +64,7 @@ This is a working tool, not a standard. TE's current literature, the exact datas
 [^hd30]: TE Connectivity, *DEUTSCH HD30 & HDP20 Connectors* catalog — HD34/HD36 and HDP24/HDP26 receptacle/plug part-number prefixes; shell sizes 18 and 24 with insert arrangements from 2 to 47 cavities. <https://www.te.com/content/dam/te-com/documents/industrial-and-commercial-transportation/global/ict-hd30-hdp20-cat-a4-en.pdf>
 
 [^dtool]: DEUTSCH contact lines and tooling, per TE-authored documents — TE Application Specification 114-151004, *DEUTSCH Size 4, 8, 12, 16, 20 Solid Contacts Pin and Socket* (the solid 0460 pin / 0462 socket line) <https://www.te.com/commerce/DocumentDelivery/DDEController?Action=showdoc&DocId=Specification+Or+Standard%7F114-151004%7FB2%7Fpdf%7FEnglish%7FENG_SS_114-151004_B2.pdf%7FN-A>; and the TE HDT-48-00 instruction sheet — an 8-indent hand tool for 12–20 AWG **solid** contacts (DT/DTM/DTP/DTHD), explicitly *not* for stamped-and-formed contacts (TE-authored, distributor-hosted copy) <https://www.deutschconnector.com/downloads/HDT-48-00%20Instructions.pdf>. Stamped-and-formed contacts carry the 1060 (pin) / 1062 (socket) series.
+
+[^wedgepn]: Wedgelock part-number prefixes by series, from distributor listings of TE Connectivity DEUTSCH parts (part-number identification only, not design authority): `W2S` listed for the DT series 2-way plug, `WM-2S` for the DTM series plug, `WP-2S` for the DTP series plug. Confirm the wedgelock for the exact housing in TE's current literature. Checked 2026-12-18. <https://uk.rs-online.com/web/p/automotive-connector-accessories/1878698>, <https://uk.rs-online.com/web/p/automotive-connector-accessories/7242311>, <https://uk.rs-online.com/web/p/automotive-connector-accessories/0304910>
 
 [^atseries]: Amphenol Sine Systems AT / ATM / ATP series — marketed as intermateable, interchangeable equivalents of DEUTSCH DT / DTM / DTP; verify compatibility for any mixed-vendor interface against both manufacturers' documentation. <https://www.amphenol-sine.com/atm-series>

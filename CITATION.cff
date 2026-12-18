@@ -4,7 +4,9 @@ title: "Connector Field Guides"
 abstract: "Two practical connector field guides: a hobby track for makers, dev-board projects, LEDs, RC, sensors, and prototypes; and a professional/industrial track for engineered, fielded, and production hardware."
 type: software
 authors:
-  - alias: zcohen-nerd
+  - family-names: Cohen
+    given-names: Zac
+    alias: zcohen-nerd
 repository-code: "https://github.com/zcohen-nerd/connector-engineering-field-guide"
 url: "https://zcohen-nerd.github.io/connector-engineering-field-guide/"
 version: "1.0.0"
